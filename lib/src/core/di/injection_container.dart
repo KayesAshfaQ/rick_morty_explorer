@@ -23,10 +23,11 @@ Future<void> init() async {
   // Hive Registration
   Hive.registerAdapter(CharacterModelAdapter());
   Hive.registerAdapter(CharacterLocationModelAdapter());
-  
+
   // Open Boxes
   final localEditsBox = await Hive.openBox<CharacterModel>('local_edits_box');
   final apiCacheBox = await Hive.openBox('api_cache_box');
+  final favoritesBox = await Hive.openBox<int>('favorites_box');
 
   // Bloc
   sl.registerFactory(
@@ -61,6 +62,7 @@ Future<void> init() async {
     () => CharactersLocalDataSourceImpl(
       apiCacheBox: apiCacheBox,
       localEditsBox: localEditsBox,
+      favoritesBox: favoritesBox,
     ),
   );
   sl.registerLazySingleton<CharactersApiService>(
