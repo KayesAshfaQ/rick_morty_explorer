@@ -12,12 +12,10 @@ part of 'character_location_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 CharacterLocationModel _$CharacterLocationModelFromJson(
-  Map<String, dynamic> json,
-) {
+    Map<String, dynamic> json) {
   return _CharacterLocationModel.fromJson(json);
 }
 
@@ -36,19 +34,16 @@ mixin _$CharacterLocationModel {
 
 /// @nodoc
 abstract class $CharacterLocationModelCopyWith<$Res> {
-  factory $CharacterLocationModelCopyWith(
-    CharacterLocationModel value,
-    $Res Function(CharacterLocationModel) then,
-  ) = _$CharacterLocationModelCopyWithImpl<$Res, CharacterLocationModel>;
+  factory $CharacterLocationModelCopyWith(CharacterLocationModel value,
+          $Res Function(CharacterLocationModel) then) =
+      _$CharacterLocationModelCopyWithImpl<$Res, CharacterLocationModel>;
   @useResult
   $Res call({@HiveField(0) String name, @HiveField(1) String url});
 }
 
 /// @nodoc
-class _$CharacterLocationModelCopyWithImpl<
-  $Res,
-  $Val extends CharacterLocationModel
->
+class _$CharacterLocationModelCopyWithImpl<$Res,
+        $Val extends CharacterLocationModel>
     implements $CharacterLocationModelCopyWith<$Res> {
   _$CharacterLocationModelCopyWithImpl(this._value, this._then);
 
@@ -59,20 +54,20 @@ class _$CharacterLocationModelCopyWithImpl<
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? name = null, Object? url = null}) {
-    return _then(
-      _value.copyWith(
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            url: null == url
-                ? _value.url
-                : url // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
+  $Res call({
+    Object? name = null,
+    Object? url = null,
+  }) {
+    return _then(_value.copyWith(
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      url: null == url
+          ? _value.url
+          : url // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
   }
 }
 
@@ -80,9 +75,9 @@ class _$CharacterLocationModelCopyWithImpl<
 abstract class _$$CharacterLocationModelImplCopyWith<$Res>
     implements $CharacterLocationModelCopyWith<$Res> {
   factory _$$CharacterLocationModelImplCopyWith(
-    _$CharacterLocationModelImpl value,
-    $Res Function(_$CharacterLocationModelImpl) then,
-  ) = __$$CharacterLocationModelImplCopyWithImpl<$Res>;
+          _$CharacterLocationModelImpl value,
+          $Res Function(_$CharacterLocationModelImpl) then) =
+      __$$CharacterLocationModelImplCopyWithImpl<$Res>;
   @override
   @useResult
   $Res call({@HiveField(0) String name, @HiveField(1) String url});
@@ -90,39 +85,38 @@ abstract class _$$CharacterLocationModelImplCopyWith<$Res>
 
 /// @nodoc
 class __$$CharacterLocationModelImplCopyWithImpl<$Res>
-    extends
-        _$CharacterLocationModelCopyWithImpl<$Res, _$CharacterLocationModelImpl>
+    extends _$CharacterLocationModelCopyWithImpl<$Res,
+        _$CharacterLocationModelImpl>
     implements _$$CharacterLocationModelImplCopyWith<$Res> {
   __$$CharacterLocationModelImplCopyWithImpl(
-    _$CharacterLocationModelImpl _value,
-    $Res Function(_$CharacterLocationModelImpl) _then,
-  ) : super(_value, _then);
+      _$CharacterLocationModelImpl _value,
+      $Res Function(_$CharacterLocationModelImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
-  $Res call({Object? name = null, Object? url = null}) {
-    return _then(
-      _$CharacterLocationModelImpl(
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        url: null == url
-            ? _value.url
-            : url // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
+  $Res call({
+    Object? name = null,
+    Object? url = null,
+  }) {
+    return _then(_$CharacterLocationModelImpl(
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      url: null == url
+          ? _value.url
+          : url // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$CharacterLocationModelImpl implements _CharacterLocationModel {
-  const _$CharacterLocationModelImpl({
-    @HiveField(0) required this.name,
-    @HiveField(1) required this.url,
-  });
+  const _$CharacterLocationModelImpl(
+      {@HiveField(0) required this.name, @HiveField(1) required this.url});
 
   factory _$CharacterLocationModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$CharacterLocationModelImplFromJson(json);
@@ -156,23 +150,21 @@ class _$CharacterLocationModelImpl implements _CharacterLocationModel {
   @override
   @pragma('vm:prefer-inline')
   _$$CharacterLocationModelImplCopyWith<_$CharacterLocationModelImpl>
-  get copyWith =>
-      __$$CharacterLocationModelImplCopyWithImpl<_$CharacterLocationModelImpl>(
-        this,
-        _$identity,
-      );
+      get copyWith => __$$CharacterLocationModelImplCopyWithImpl<
+          _$CharacterLocationModelImpl>(this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$CharacterLocationModelImplToJson(this);
+    return _$$CharacterLocationModelImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _CharacterLocationModel implements CharacterLocationModel {
-  const factory _CharacterLocationModel({
-    @HiveField(0) required final String name,
-    @HiveField(1) required final String url,
-  }) = _$CharacterLocationModelImpl;
+  const factory _CharacterLocationModel(
+      {@HiveField(0) required final String name,
+      @HiveField(1) required final String url}) = _$CharacterLocationModelImpl;
 
   factory _CharacterLocationModel.fromJson(Map<String, dynamic> json) =
       _$CharacterLocationModelImpl.fromJson;
@@ -186,5 +178,5 @@ abstract class _CharacterLocationModel implements CharacterLocationModel {
   @override
   @JsonKey(ignore: true)
   _$$CharacterLocationModelImplCopyWith<_$CharacterLocationModelImpl>
-  get copyWith => throw _privateConstructorUsedError;
+      get copyWith => throw _privateConstructorUsedError;
 }
