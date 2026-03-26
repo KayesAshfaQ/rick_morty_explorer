@@ -1,0 +1,412 @@
+// coverage:ignore-file
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'character_list_event.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+T _$identity<T>(T value) => value;
+
+final _privateConstructorUsedError = UnsupportedError(
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+
+/// @nodoc
+mixin _$CharacterListEvent {
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() fetchInitialCharacters,
+    required TResult Function() fetchNextPage,
+    required TResult Function() refreshCharacters,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? fetchInitialCharacters,
+    TResult? Function()? fetchNextPage,
+    TResult? Function()? refreshCharacters,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? fetchInitialCharacters,
+    TResult Function()? fetchNextPage,
+    TResult Function()? refreshCharacters,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(FetchInitialCharacters value)
+        fetchInitialCharacters,
+    required TResult Function(FetchNextPage value) fetchNextPage,
+    required TResult Function(RefreshCharacters value) refreshCharacters,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(FetchInitialCharacters value)? fetchInitialCharacters,
+    TResult? Function(FetchNextPage value)? fetchNextPage,
+    TResult? Function(RefreshCharacters value)? refreshCharacters,
+  }) =>
+      throw _privateConstructorUsedError;
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(FetchInitialCharacters value)? fetchInitialCharacters,
+    TResult Function(FetchNextPage value)? fetchNextPage,
+    TResult Function(RefreshCharacters value)? refreshCharacters,
+    required TResult orElse(),
+  }) =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $CharacterListEventCopyWith<$Res> {
+  factory $CharacterListEventCopyWith(
+          CharacterListEvent value, $Res Function(CharacterListEvent) then) =
+      _$CharacterListEventCopyWithImpl<$Res, CharacterListEvent>;
+}
+
+/// @nodoc
+class _$CharacterListEventCopyWithImpl<$Res, $Val extends CharacterListEvent>
+    implements $CharacterListEventCopyWith<$Res> {
+  _$CharacterListEventCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+}
+
+/// @nodoc
+abstract class _$$FetchInitialCharactersImplCopyWith<$Res> {
+  factory _$$FetchInitialCharactersImplCopyWith(
+          _$FetchInitialCharactersImpl value,
+          $Res Function(_$FetchInitialCharactersImpl) then) =
+      __$$FetchInitialCharactersImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$FetchInitialCharactersImplCopyWithImpl<$Res>
+    extends _$CharacterListEventCopyWithImpl<$Res, _$FetchInitialCharactersImpl>
+    implements _$$FetchInitialCharactersImplCopyWith<$Res> {
+  __$$FetchInitialCharactersImplCopyWithImpl(
+      _$FetchInitialCharactersImpl _value,
+      $Res Function(_$FetchInitialCharactersImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$FetchInitialCharactersImpl implements FetchInitialCharacters {
+  const _$FetchInitialCharactersImpl();
+
+  @override
+  String toString() {
+    return 'CharacterListEvent.fetchInitialCharacters()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$FetchInitialCharactersImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() fetchInitialCharacters,
+    required TResult Function() fetchNextPage,
+    required TResult Function() refreshCharacters,
+  }) {
+    return fetchInitialCharacters();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? fetchInitialCharacters,
+    TResult? Function()? fetchNextPage,
+    TResult? Function()? refreshCharacters,
+  }) {
+    return fetchInitialCharacters?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? fetchInitialCharacters,
+    TResult Function()? fetchNextPage,
+    TResult Function()? refreshCharacters,
+    required TResult orElse(),
+  }) {
+    if (fetchInitialCharacters != null) {
+      return fetchInitialCharacters();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(FetchInitialCharacters value)
+        fetchInitialCharacters,
+    required TResult Function(FetchNextPage value) fetchNextPage,
+    required TResult Function(RefreshCharacters value) refreshCharacters,
+  }) {
+    return fetchInitialCharacters(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(FetchInitialCharacters value)? fetchInitialCharacters,
+    TResult? Function(FetchNextPage value)? fetchNextPage,
+    TResult? Function(RefreshCharacters value)? refreshCharacters,
+  }) {
+    return fetchInitialCharacters?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(FetchInitialCharacters value)? fetchInitialCharacters,
+    TResult Function(FetchNextPage value)? fetchNextPage,
+    TResult Function(RefreshCharacters value)? refreshCharacters,
+    required TResult orElse(),
+  }) {
+    if (fetchInitialCharacters != null) {
+      return fetchInitialCharacters(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class FetchInitialCharacters implements CharacterListEvent {
+  const factory FetchInitialCharacters() = _$FetchInitialCharactersImpl;
+}
+
+/// @nodoc
+abstract class _$$FetchNextPageImplCopyWith<$Res> {
+  factory _$$FetchNextPageImplCopyWith(
+          _$FetchNextPageImpl value, $Res Function(_$FetchNextPageImpl) then) =
+      __$$FetchNextPageImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$FetchNextPageImplCopyWithImpl<$Res>
+    extends _$CharacterListEventCopyWithImpl<$Res, _$FetchNextPageImpl>
+    implements _$$FetchNextPageImplCopyWith<$Res> {
+  __$$FetchNextPageImplCopyWithImpl(
+      _$FetchNextPageImpl _value, $Res Function(_$FetchNextPageImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$FetchNextPageImpl implements FetchNextPage {
+  const _$FetchNextPageImpl();
+
+  @override
+  String toString() {
+    return 'CharacterListEvent.fetchNextPage()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$FetchNextPageImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() fetchInitialCharacters,
+    required TResult Function() fetchNextPage,
+    required TResult Function() refreshCharacters,
+  }) {
+    return fetchNextPage();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? fetchInitialCharacters,
+    TResult? Function()? fetchNextPage,
+    TResult? Function()? refreshCharacters,
+  }) {
+    return fetchNextPage?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? fetchInitialCharacters,
+    TResult Function()? fetchNextPage,
+    TResult Function()? refreshCharacters,
+    required TResult orElse(),
+  }) {
+    if (fetchNextPage != null) {
+      return fetchNextPage();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(FetchInitialCharacters value)
+        fetchInitialCharacters,
+    required TResult Function(FetchNextPage value) fetchNextPage,
+    required TResult Function(RefreshCharacters value) refreshCharacters,
+  }) {
+    return fetchNextPage(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(FetchInitialCharacters value)? fetchInitialCharacters,
+    TResult? Function(FetchNextPage value)? fetchNextPage,
+    TResult? Function(RefreshCharacters value)? refreshCharacters,
+  }) {
+    return fetchNextPage?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(FetchInitialCharacters value)? fetchInitialCharacters,
+    TResult Function(FetchNextPage value)? fetchNextPage,
+    TResult Function(RefreshCharacters value)? refreshCharacters,
+    required TResult orElse(),
+  }) {
+    if (fetchNextPage != null) {
+      return fetchNextPage(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class FetchNextPage implements CharacterListEvent {
+  const factory FetchNextPage() = _$FetchNextPageImpl;
+}
+
+/// @nodoc
+abstract class _$$RefreshCharactersImplCopyWith<$Res> {
+  factory _$$RefreshCharactersImplCopyWith(_$RefreshCharactersImpl value,
+          $Res Function(_$RefreshCharactersImpl) then) =
+      __$$RefreshCharactersImplCopyWithImpl<$Res>;
+}
+
+/// @nodoc
+class __$$RefreshCharactersImplCopyWithImpl<$Res>
+    extends _$CharacterListEventCopyWithImpl<$Res, _$RefreshCharactersImpl>
+    implements _$$RefreshCharactersImplCopyWith<$Res> {
+  __$$RefreshCharactersImplCopyWithImpl(_$RefreshCharactersImpl _value,
+      $Res Function(_$RefreshCharactersImpl) _then)
+      : super(_value, _then);
+}
+
+/// @nodoc
+
+class _$RefreshCharactersImpl implements RefreshCharacters {
+  const _$RefreshCharactersImpl();
+
+  @override
+  String toString() {
+    return 'CharacterListEvent.refreshCharacters()';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType && other is _$RefreshCharactersImpl);
+  }
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() fetchInitialCharacters,
+    required TResult Function() fetchNextPage,
+    required TResult Function() refreshCharacters,
+  }) {
+    return refreshCharacters();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? fetchInitialCharacters,
+    TResult? Function()? fetchNextPage,
+    TResult? Function()? refreshCharacters,
+  }) {
+    return refreshCharacters?.call();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? fetchInitialCharacters,
+    TResult Function()? fetchNextPage,
+    TResult Function()? refreshCharacters,
+    required TResult orElse(),
+  }) {
+    if (refreshCharacters != null) {
+      return refreshCharacters();
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(FetchInitialCharacters value)
+        fetchInitialCharacters,
+    required TResult Function(FetchNextPage value) fetchNextPage,
+    required TResult Function(RefreshCharacters value) refreshCharacters,
+  }) {
+    return refreshCharacters(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(FetchInitialCharacters value)? fetchInitialCharacters,
+    TResult? Function(FetchNextPage value)? fetchNextPage,
+    TResult? Function(RefreshCharacters value)? refreshCharacters,
+  }) {
+    return refreshCharacters?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(FetchInitialCharacters value)? fetchInitialCharacters,
+    TResult Function(FetchNextPage value)? fetchNextPage,
+    TResult Function(RefreshCharacters value)? refreshCharacters,
+    required TResult orElse(),
+  }) {
+    if (refreshCharacters != null) {
+      return refreshCharacters(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class RefreshCharacters implements CharacterListEvent {
+  const factory RefreshCharacters() = _$RefreshCharactersImpl;
+}
