@@ -36,10 +36,12 @@ abstract class CharactersLocalDataSource {
 class CharactersLocalDataSourceImpl implements CharactersLocalDataSource {
   final Box apiCacheBox;
   final Box<CharacterModel> localEditsBox;
+  final Box<int> favoritesBox;
 
   CharactersLocalDataSourceImpl({
     required this.apiCacheBox,
     required this.localEditsBox,
+    required this.favoritesBox,
   });
 
   @override
@@ -87,26 +89,67 @@ class CharactersLocalDataSourceImpl implements CharactersLocalDataSource {
 
   @override
   TaskEither<Failure, List<CharacterModel>> getFavorites() {
-    return TaskEither.left(const CacheFailure('Not implemented'));
+    return TaskEither.tryCatch(() async {
+      final favoriteIds = favoritesBox.values.toList();
+      final List<CharacterModel> results = [];
+
+      for (final id in favoriteIds) {
+        // Check local edits first
+        final localEdit = localEditsBox.get(id);
+        if (localEdit != null) {
+          results.add(localEdit);
+          continue;
+        }
+        // Search api cache pages
+        CharacterModel? found;
+        for (final key in apiCacheBox.keys) {
+          final data = apiCacheBox.get(key);
+          if (data is List) {
+            for (final item in data) {
+              if (item is CharacterModel && item.id == id) {
+                found = item;
+                break;
+              }
+            }
+          }
+          if (found != null) break;
+        }
+        if (found != null) results.add(found);
+      }
+
+      return results;
+    }, (error, stackTrace) => CacheFailure('Failed to get favorites: $error'));
   }
 
   @override
   TaskEither<Failure, Unit> addFavorite(int id) {
-    return TaskEither.left(const CacheFailure('Not implemented'));
+    return TaskEither.tryCatch(() async {
+      await favoritesBox.put(id, id);
+      return unit;
+    }, (error, stackTrace) => CacheFailure('Failed to add favorite: $error'));
   }
 
   @override
   TaskEither<Failure, Unit> removeFavorite(int id) {
-    return TaskEither.left(const CacheFailure('Not implemented'));
+    return TaskEither.tryCatch(() async {
+      await favoritesBox.delete(id);
+      return unit;
+    }, (error, stackTrace) => CacheFailure('Failed to remove favorite: $error'));
   }
 
   @override
   TaskEither<Failure, bool> isFavorite(int id) {
-    return TaskEither.left(const CacheFailure('Not implemented'));
+    return TaskEither.tryCatch(
+      () async => favoritesBox.containsKey(id),
+      (error, stackTrace) => CacheFailure('Failed to check favorite: $error'),
+    );
   }
 
   @override
   TaskEither<Failure, Unit> saveLocalEdit(CharacterModel character) {
-    return TaskEither.left(const CacheFailure('Not implemented'));
+    return TaskEither.tryCatch(() async {
+      await localEditsBox.put(character.id, character);
+      return unit;
+    }, (error, stackTrace) => CacheFailure('Failed to save local edit: $error'));
   }
 }
