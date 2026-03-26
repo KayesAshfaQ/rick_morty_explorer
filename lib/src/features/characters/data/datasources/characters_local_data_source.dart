@@ -16,6 +16,21 @@ abstract class CharactersLocalDataSource {
 
   /// Retrieves a local edit of a character by its id.
   TaskEither<Failure, Option<CharacterModel>> getLocalEdit(int id);
+
+  /// Retrieves all favorited characters.
+  TaskEither<Failure, List<CharacterModel>> getFavorites();
+
+  /// Adds a character to favorites.
+  TaskEither<Failure, Unit> addFavorite(int id);
+
+  /// Removes a character from favorites.
+  TaskEither<Failure, Unit> removeFavorite(int id);
+
+  /// Checks if a character is favorited.
+  TaskEither<Failure, bool> isFavorite(int id);
+
+  /// Saves a locally edited character.
+  TaskEither<Failure, Unit> saveLocalEdit(CharacterModel character);
 }
 
 class CharactersLocalDataSourceImpl implements CharactersLocalDataSource {
@@ -68,5 +83,30 @@ class CharactersLocalDataSourceImpl implements CharactersLocalDataSource {
       },
       (error, stackTrace) => CacheFailure('Failed to fetch local edit: $error'),
     );
+  }
+
+  @override
+  TaskEither<Failure, List<CharacterModel>> getFavorites() {
+    return TaskEither.left(const CacheFailure('Not implemented'));
+  }
+
+  @override
+  TaskEither<Failure, Unit> addFavorite(int id) {
+    return TaskEither.left(const CacheFailure('Not implemented'));
+  }
+
+  @override
+  TaskEither<Failure, Unit> removeFavorite(int id) {
+    return TaskEither.left(const CacheFailure('Not implemented'));
+  }
+
+  @override
+  TaskEither<Failure, bool> isFavorite(int id) {
+    return TaskEither.left(const CacheFailure('Not implemented'));
+  }
+
+  @override
+  TaskEither<Failure, Unit> saveLocalEdit(CharacterModel character) {
+    return TaskEither.left(const CacheFailure('Not implemented'));
   }
 }

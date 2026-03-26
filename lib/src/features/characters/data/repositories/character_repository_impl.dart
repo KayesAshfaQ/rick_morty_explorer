@@ -4,6 +4,7 @@ import '../../domain/entities/character.dart';
 import '../../domain/repositories/character_repository.dart';
 import '../datasources/characters_api_service.dart';
 import '../datasources/characters_local_data_source.dart';
+import '../models/character_model.dart';
 
 class CharacterRepositoryImpl implements CharacterRepository {
   final CharactersApiService remoteDataSource;
@@ -50,5 +51,32 @@ class CharacterRepositoryImpl implements CharacterRepository {
         });
       }).toList(),
     );
+  }
+
+  @override
+  TaskEither<Failure, List<Character>> getFavorites() {
+    return localDataSource.getFavorites().map(
+      (models) => models.map((model) => model.toDomain()).toList(),
+    );
+  }
+
+  @override
+  TaskEither<Failure, Unit> addFavorite(int id) {
+    return localDataSource.addFavorite(id);
+  }
+
+  @override
+  TaskEither<Failure, Unit> removeFavorite(int id) {
+    return localDataSource.removeFavorite(id);
+  }
+
+  @override
+  TaskEither<Failure, bool> isFavorite(int id) {
+    return localDataSource.isFavorite(id);
+  }
+
+  @override
+  TaskEither<Failure, Unit> editCharacter(Character character) {
+    return localDataSource.saveLocalEdit(CharacterModel.fromDomain(character));
   }
 }
