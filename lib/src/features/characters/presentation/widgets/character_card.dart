@@ -6,11 +6,7 @@ class CharacterCard extends StatelessWidget {
   final Character character;
   final VoidCallback? onTap;
 
-  const CharacterCard({
-    super.key,
-    required this.character,
-    this.onTap,
-  });
+  const CharacterCard({super.key, required this.character, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -25,17 +21,20 @@ class CharacterCard extends StatelessWidget {
           children: [
             Expanded(
               flex: 3,
-              child: CachedNetworkImage(
-                imageUrl: character.image,
-                fit: BoxFit.cover,
-                placeholder: (context, url) => const Center(
-                  child: CircularProgressIndicator(),
+              child: Hero(
+                tag: 'character-image-${character.id}',
+                child: CachedNetworkImage(
+                  imageUrl: character.image,
+                  fit: BoxFit.cover,
+                  placeholder: (context, url) =>
+                      const Center(child: CircularProgressIndicator()),
+                  errorWidget: (context, url, error) =>
+                      const Icon(Icons.broken_image, size: 40),
                 ),
-                errorWidget: (context, url, error) => const Icon(Icons.broken_image, size: 40),
               ),
             ),
             Expanded(
-              flex: 2,
+              flex: 1,
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Column(
@@ -45,8 +44,8 @@ class CharacterCard extends StatelessWidget {
                     Text(
                       character.name,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
+                        fontWeight: FontWeight.bold,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),

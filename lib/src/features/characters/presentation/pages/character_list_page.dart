@@ -4,6 +4,7 @@ import '../bloc/character_list_bloc.dart';
 import '../bloc/character_list_event.dart';
 import '../bloc/character_list_state.dart';
 import '../widgets/character_card.dart';
+import 'character_detail_page.dart';
 
 class CharacterListPage extends StatefulWidget {
   const CharacterListPage({super.key});
@@ -122,7 +123,14 @@ class _CharacterListPageState extends State<CharacterListPage> {
                             return CharacterCard(
                               character: character,
                               onTap: () {
-                                // TODO: Navigate to detail page
+                                Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => CharacterDetailPage(
+                                      character: character,
+                                    ),
+                                  ),
+                                );
                               },
                             );
                           },
