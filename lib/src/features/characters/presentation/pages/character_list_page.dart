@@ -3,6 +3,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../bloc/character_list_bloc.dart';
 import '../bloc/character_list_event.dart';
 import '../bloc/character_list_state.dart';
+import '../bloc/favorites/favorites_bloc.dart';
+import '../bloc/favorites/favorites_event.dart';
+import '../bloc/favorites/favorites_state.dart';
 import '../widgets/character_card.dart';
 import 'character_detail_page.dart';
 
@@ -69,7 +72,9 @@ class _CharacterListPageState extends State<CharacterListPage> {
                   const SizedBox(height: 16),
                   ElevatedButton(
                     onPressed: () {
-                      context.read<CharacterListBloc>().add(const FetchInitialCharacters());
+                      context.read<CharacterListBloc>().add(
+                        const FetchInitialCharacters(),
+                      );
                     },
                     child: const Text('Retry'),
                   ),
@@ -82,7 +87,11 @@ class _CharacterListPageState extends State<CharacterListPage> {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.search_off, size: 48, color: Colors.grey),
+                      const Icon(
+                        Icons.search_off,
+                        size: 48,
+                        color: Colors.grey,
+                      ),
                       const SizedBox(height: 16),
                       Text(
                         'No characters found.',
@@ -91,7 +100,9 @@ class _CharacterListPageState extends State<CharacterListPage> {
                       const SizedBox(height: 16),
                       ElevatedButton(
                         onPressed: () {
-                          context.read<CharacterListBloc>().add(const FetchInitialCharacters());
+                          context.read<CharacterListBloc>().add(
+                            const FetchInitialCharacters(),
+                          );
                         },
                         child: const Text('Refresh'),
                       ),
@@ -102,52 +113,72 @@ class _CharacterListPageState extends State<CharacterListPage> {
 
               return RefreshIndicator(
                 onRefresh: () async {
-                  context.read<CharacterListBloc>().add(const RefreshCharacters());
+                  context.read<CharacterListBloc>().add(
+                    const RefreshCharacters(),
+                  );
                 },
-                child: CustomScrollView(
-                  controller: _scrollController,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  slivers: [
-                    SliverPadding(
-                      padding: const EdgeInsets.all(12.0),
-                      sliver: SliverGrid(
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          childAspectRatio: 0.75,
-                          crossAxisSpacing: 12,
-                          mainAxisSpacing: 12,
-                        ),
-                        delegate: SliverChildBuilderDelegate(
-                          (context, index) {
-                            final character = characters[index];
-                            return CharacterCard(
-                              character: character,
-                              onTap: () {
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) => CharacterDetailPage(
-                                      character: character,
+                child: BlocBuilder<FavoritesBloc, FavoritesState>(
+                  builder: (context, favState) {
+                    final favoriteIds = favState.maybeWhen(
+                      loaded: (favorites) => favorites.map((c) => c.id).toSet(),
+                      orElse: () => <int>{},
+                    );
+
+                    return CustomScrollView(
+                      controller: _scrollController,
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      slivers: [
+                        SliverPadding(
+                          padding: const EdgeInsets.all(12.0),
+                          sliver: SliverGrid(
+                            gridDelegate:
+                                const SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  childAspectRatio: 0.75,
+                                  crossAxisSpacing: 12,
+                                  mainAxisSpacing: 12,
+                                ),
+                            delegate: SliverChildBuilderDelegate((
+                              context,
+                              index,
+                            ) {
+                              final character = characters[index];
+                              final isFav = favoriteIds.contains(character.id);
+                              final heroTag = 'list-character-${character.id}';
+                              return CharacterCard(
+                                character: character,
+                                heroTag: heroTag,
+                                isFavorite: isFav,
+                                onFavoriteToggle: () {
+                                  context.read<FavoritesBloc>().add(
+                                    FavoritesEvent.toggleFavorite(character.id),
+                                  );
+                                },
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => CharacterDetailPage(
+                                        character: character,
+                                        heroTag: heroTag,
+                                      ),
                                     ),
-                                  ),
-                                );
-                              },
-                            );
-                          },
-                          childCount: characters.length,
-                        ),
-                      ),
-                    ),
-                    if (!hasReachedMax)
-                      const SliverToBoxAdapter(
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(vertical: 24.0),
-                          child: Center(
-                            child: CircularProgressIndicator(),
+                                  );
+                                },
+                              );
+                            }, childCount: characters.length),
                           ),
                         ),
-                      ),
-                  ],
+                        if (!hasReachedMax)
+                          const SliverToBoxAdapter(
+                            child: Padding(
+                              padding: EdgeInsets.symmetric(vertical: 24.0),
+                              child: Center(child: CircularProgressIndicator()),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
                 ),
               );
             },

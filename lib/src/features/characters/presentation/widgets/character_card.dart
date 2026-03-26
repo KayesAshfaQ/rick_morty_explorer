@@ -4,9 +4,19 @@ import '../../domain/entities/character.dart';
 
 class CharacterCard extends StatelessWidget {
   final Character character;
+  final Object heroTag;
   final VoidCallback? onTap;
+  final bool isFavorite;
+  final VoidCallback? onFavoriteToggle;
 
-  const CharacterCard({super.key, required this.character, this.onTap});
+  const CharacterCard({
+    super.key,
+    required this.character,
+    required this.heroTag,
+    this.onTap,
+    this.isFavorite = false,
+    this.onFavoriteToggle,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,14 +32,28 @@ class CharacterCard extends StatelessWidget {
             Expanded(
               flex: 3,
               child: Hero(
-                tag: 'character-image-${character.id}',
-                child: CachedNetworkImage(
-                  imageUrl: character.image,
-                  fit: BoxFit.cover,
-                  placeholder: (context, url) =>
-                      const Center(child: CircularProgressIndicator()),
-                  errorWidget: (context, url, error) =>
-                      const Icon(Icons.broken_image, size: 40),
+                tag: heroTag,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CachedNetworkImage(
+                      imageUrl: character.image,
+                      fit: BoxFit.cover,
+                      placeholder: (context, url) =>
+                          const Center(child: CircularProgressIndicator()),
+                      errorWidget: (context, url, error) =>
+                          const Icon(Icons.broken_image, size: 40),
+                    ),
+
+                    Positioned(
+                      top: 4,
+                      right: 4,
+                      child: _FavoriteButton(
+                        isFavorite: isFavorite,
+                        onToggle: onFavoriteToggle,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -85,5 +109,32 @@ class CharacterCard extends StatelessWidget {
     if (status.toLowerCase() == 'alive') return Colors.green;
     if (status.toLowerCase() == 'dead') return Colors.red;
     return Colors.grey;
+  }
+}
+
+class _FavoriteButton extends StatelessWidget {
+  final bool isFavorite;
+  final VoidCallback? onToggle;
+
+  const _FavoriteButton({required this.isFavorite, this.onToggle});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onToggle,
+      child: Container(
+        width: 32,
+        height: 32,
+        decoration: BoxDecoration(
+          color: Colors.black.withValues(alpha: 0.35),
+          shape: BoxShape.circle,
+        ),
+        child: Icon(
+          isFavorite ? Icons.favorite : Icons.favorite_border,
+          color: isFavorite ? Colors.red : Colors.white,
+          size: 18,
+        ),
+      ),
+    );
   }
 }
