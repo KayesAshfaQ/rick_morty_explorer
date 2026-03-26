@@ -12,8 +12,7 @@ part of 'character_model.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
+    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 CharacterModel _$CharacterModelFromJson(Map<String, dynamic> json) {
   return _CharacterModel.fromJson(json);
@@ -49,21 +48,19 @@ mixin _$CharacterModel {
 /// @nodoc
 abstract class $CharacterModelCopyWith<$Res> {
   factory $CharacterModelCopyWith(
-    CharacterModel value,
-    $Res Function(CharacterModel) then,
-  ) = _$CharacterModelCopyWithImpl<$Res, CharacterModel>;
+          CharacterModel value, $Res Function(CharacterModel) then) =
+      _$CharacterModelCopyWithImpl<$Res, CharacterModel>;
   @useResult
-  $Res call({
-    @HiveField(0) int id,
-    @HiveField(1) String name,
-    @HiveField(2) String status,
-    @HiveField(3) String species,
-    @HiveField(4) String type,
-    @HiveField(5) String gender,
-    @HiveField(6) CharacterLocationModel origin,
-    @HiveField(7) CharacterLocationModel location,
-    @HiveField(8) String image,
-  });
+  $Res call(
+      {@HiveField(0) int id,
+      @HiveField(1) String name,
+      @HiveField(2) String status,
+      @HiveField(3) String species,
+      @HiveField(4) String type,
+      @HiveField(5) String gender,
+      @HiveField(6) CharacterLocationModel origin,
+      @HiveField(7) CharacterLocationModel location,
+      @HiveField(8) String image});
 
   $CharacterLocationModelCopyWith<$Res> get origin;
   $CharacterLocationModelCopyWith<$Res> get location;
@@ -92,47 +89,44 @@ class _$CharacterModelCopyWithImpl<$Res, $Val extends CharacterModel>
     Object? location = null,
     Object? image = null,
   }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as int,
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            status: null == status
-                ? _value.status
-                : status // ignore: cast_nullable_to_non_nullable
-                      as String,
-            species: null == species
-                ? _value.species
-                : species // ignore: cast_nullable_to_non_nullable
-                      as String,
-            type: null == type
-                ? _value.type
-                : type // ignore: cast_nullable_to_non_nullable
-                      as String,
-            gender: null == gender
-                ? _value.gender
-                : gender // ignore: cast_nullable_to_non_nullable
-                      as String,
-            origin: null == origin
-                ? _value.origin
-                : origin // ignore: cast_nullable_to_non_nullable
-                      as CharacterLocationModel,
-            location: null == location
-                ? _value.location
-                : location // ignore: cast_nullable_to_non_nullable
-                      as CharacterLocationModel,
-            image: null == image
-                ? _value.image
-                : image // ignore: cast_nullable_to_non_nullable
-                      as String,
-          )
-          as $Val,
-    );
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String,
+      species: null == species
+          ? _value.species
+          : species // ignore: cast_nullable_to_non_nullable
+              as String,
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String,
+      gender: null == gender
+          ? _value.gender
+          : gender // ignore: cast_nullable_to_non_nullable
+              as String,
+      origin: null == origin
+          ? _value.origin
+          : origin // ignore: cast_nullable_to_non_nullable
+              as CharacterLocationModel,
+      location: null == location
+          ? _value.location
+          : location // ignore: cast_nullable_to_non_nullable
+              as CharacterLocationModel,
+      image: null == image
+          ? _value.image
+          : image // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
   }
 
   @override
@@ -155,23 +149,21 @@ class _$CharacterModelCopyWithImpl<$Res, $Val extends CharacterModel>
 /// @nodoc
 abstract class _$$CharacterModelImplCopyWith<$Res>
     implements $CharacterModelCopyWith<$Res> {
-  factory _$$CharacterModelImplCopyWith(
-    _$CharacterModelImpl value,
-    $Res Function(_$CharacterModelImpl) then,
-  ) = __$$CharacterModelImplCopyWithImpl<$Res>;
+  factory _$$CharacterModelImplCopyWith(_$CharacterModelImpl value,
+          $Res Function(_$CharacterModelImpl) then) =
+      __$$CharacterModelImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({
-    @HiveField(0) int id,
-    @HiveField(1) String name,
-    @HiveField(2) String status,
-    @HiveField(3) String species,
-    @HiveField(4) String type,
-    @HiveField(5) String gender,
-    @HiveField(6) CharacterLocationModel origin,
-    @HiveField(7) CharacterLocationModel location,
-    @HiveField(8) String image,
-  });
+  $Res call(
+      {@HiveField(0) int id,
+      @HiveField(1) String name,
+      @HiveField(2) String status,
+      @HiveField(3) String species,
+      @HiveField(4) String type,
+      @HiveField(5) String gender,
+      @HiveField(6) CharacterLocationModel origin,
+      @HiveField(7) CharacterLocationModel location,
+      @HiveField(8) String image});
 
   @override
   $CharacterLocationModelCopyWith<$Res> get origin;
@@ -184,9 +176,8 @@ class __$$CharacterModelImplCopyWithImpl<$Res>
     extends _$CharacterModelCopyWithImpl<$Res, _$CharacterModelImpl>
     implements _$$CharacterModelImplCopyWith<$Res> {
   __$$CharacterModelImplCopyWithImpl(
-    _$CharacterModelImpl _value,
-    $Res Function(_$CharacterModelImpl) _then,
-  ) : super(_value, _then);
+      _$CharacterModelImpl _value, $Res Function(_$CharacterModelImpl) _then)
+      : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
@@ -201,63 +192,61 @@ class __$$CharacterModelImplCopyWithImpl<$Res>
     Object? location = null,
     Object? image = null,
   }) {
-    return _then(
-      _$CharacterModelImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as int,
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        status: null == status
-            ? _value.status
-            : status // ignore: cast_nullable_to_non_nullable
-                  as String,
-        species: null == species
-            ? _value.species
-            : species // ignore: cast_nullable_to_non_nullable
-                  as String,
-        type: null == type
-            ? _value.type
-            : type // ignore: cast_nullable_to_non_nullable
-                  as String,
-        gender: null == gender
-            ? _value.gender
-            : gender // ignore: cast_nullable_to_non_nullable
-                  as String,
-        origin: null == origin
-            ? _value.origin
-            : origin // ignore: cast_nullable_to_non_nullable
-                  as CharacterLocationModel,
-        location: null == location
-            ? _value.location
-            : location // ignore: cast_nullable_to_non_nullable
-                  as CharacterLocationModel,
-        image: null == image
-            ? _value.image
-            : image // ignore: cast_nullable_to_non_nullable
-                  as String,
-      ),
-    );
+    return _then(_$CharacterModelImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      name: null == name
+          ? _value.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as String,
+      species: null == species
+          ? _value.species
+          : species // ignore: cast_nullable_to_non_nullable
+              as String,
+      type: null == type
+          ? _value.type
+          : type // ignore: cast_nullable_to_non_nullable
+              as String,
+      gender: null == gender
+          ? _value.gender
+          : gender // ignore: cast_nullable_to_non_nullable
+              as String,
+      origin: null == origin
+          ? _value.origin
+          : origin // ignore: cast_nullable_to_non_nullable
+              as CharacterLocationModel,
+      location: null == location
+          ? _value.location
+          : location // ignore: cast_nullable_to_non_nullable
+              as CharacterLocationModel,
+      image: null == image
+          ? _value.image
+          : image // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
 /// @nodoc
 @JsonSerializable()
 class _$CharacterModelImpl extends _CharacterModel {
-  const _$CharacterModelImpl({
-    @HiveField(0) required this.id,
-    @HiveField(1) required this.name,
-    @HiveField(2) required this.status,
-    @HiveField(3) required this.species,
-    @HiveField(4) required this.type,
-    @HiveField(5) required this.gender,
-    @HiveField(6) required this.origin,
-    @HiveField(7) required this.location,
-    @HiveField(8) required this.image,
-  }) : super._();
+  const _$CharacterModelImpl(
+      {@HiveField(0) required this.id,
+      @HiveField(1) required this.name,
+      @HiveField(2) required this.status,
+      @HiveField(3) required this.species,
+      @HiveField(4) required this.type,
+      @HiveField(5) required this.gender,
+      @HiveField(6) required this.origin,
+      @HiveField(7) required this.location,
+      @HiveField(8) required this.image})
+      : super._();
 
   factory _$CharacterModelImpl.fromJson(Map<String, dynamic> json) =>
       _$$CharacterModelImplFromJson(json);
@@ -314,46 +303,35 @@ class _$CharacterModelImpl extends _CharacterModel {
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    name,
-    status,
-    species,
-    type,
-    gender,
-    origin,
-    location,
-    image,
-  );
+  int get hashCode => Object.hash(runtimeType, id, name, status, species, type,
+      gender, origin, location, image);
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
   _$$CharacterModelImplCopyWith<_$CharacterModelImpl> get copyWith =>
       __$$CharacterModelImplCopyWithImpl<_$CharacterModelImpl>(
-        this,
-        _$identity,
-      );
+          this, _$identity);
 
   @override
   Map<String, dynamic> toJson() {
-    return _$$CharacterModelImplToJson(this);
+    return _$$CharacterModelImplToJson(
+      this,
+    );
   }
 }
 
 abstract class _CharacterModel extends CharacterModel {
-  const factory _CharacterModel({
-    @HiveField(0) required final int id,
-    @HiveField(1) required final String name,
-    @HiveField(2) required final String status,
-    @HiveField(3) required final String species,
-    @HiveField(4) required final String type,
-    @HiveField(5) required final String gender,
-    @HiveField(6) required final CharacterLocationModel origin,
-    @HiveField(7) required final CharacterLocationModel location,
-    @HiveField(8) required final String image,
-  }) = _$CharacterModelImpl;
+  const factory _CharacterModel(
+      {@HiveField(0) required final int id,
+      @HiveField(1) required final String name,
+      @HiveField(2) required final String status,
+      @HiveField(3) required final String species,
+      @HiveField(4) required final String type,
+      @HiveField(5) required final String gender,
+      @HiveField(6) required final CharacterLocationModel origin,
+      @HiveField(7) required final CharacterLocationModel location,
+      @HiveField(8) required final String image}) = _$CharacterModelImpl;
   const _CharacterModel._() : super._();
 
   factory _CharacterModel.fromJson(Map<String, dynamic> json) =

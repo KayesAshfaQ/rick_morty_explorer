@@ -7,17 +7,20 @@ part of 'character_response.dart';
 // **************************************************************************
 
 _$CharacterResponseImpl _$$CharacterResponseImplFromJson(
-  Map<String, dynamic> json,
-) => _$CharacterResponseImpl(
-  info: ResponseInfo.fromJson(json['info'] as Map<String, dynamic>),
-  results: (json['results'] as List<dynamic>)
-      .map((e) => CharacterModel.fromJson(e as Map<String, dynamic>))
-      .toList(),
-);
+        Map<String, dynamic> json) =>
+    _$CharacterResponseImpl(
+      info: ResponseInfo.fromJson(json['info'] as Map<String, dynamic>),
+      results: (json['results'] as List<dynamic>)
+          .map((e) => CharacterModel.fromJson(e as Map<String, dynamic>))
+          .toList(),
+    );
 
 Map<String, dynamic> _$$CharacterResponseImplToJson(
-  _$CharacterResponseImpl instance,
-) => <String, dynamic>{'info': instance.info, 'results': instance.results};
+        _$CharacterResponseImpl instance) =>
+    <String, dynamic>{
+      'info': instance.info,
+      'results': instance.results,
+    };
 
 _$ResponseInfoImpl _$$ResponseInfoImplFromJson(Map<String, dynamic> json) =>
     _$ResponseInfoImpl(

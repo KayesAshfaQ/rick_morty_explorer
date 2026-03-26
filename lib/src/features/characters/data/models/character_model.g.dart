@@ -77,24 +77,22 @@ _$CharacterModelImpl _$$CharacterModelImplFromJson(Map<String, dynamic> json) =>
       type: json['type'] as String,
       gender: json['gender'] as String,
       origin: CharacterLocationModel.fromJson(
-        json['origin'] as Map<String, dynamic>,
-      ),
+          json['origin'] as Map<String, dynamic>),
       location: CharacterLocationModel.fromJson(
-        json['location'] as Map<String, dynamic>,
-      ),
+          json['location'] as Map<String, dynamic>),
       image: json['image'] as String,
     );
 
 Map<String, dynamic> _$$CharacterModelImplToJson(
-  _$CharacterModelImpl instance,
-) => <String, dynamic>{
-  'id': instance.id,
-  'name': instance.name,
-  'status': instance.status,
-  'species': instance.species,
-  'type': instance.type,
-  'gender': instance.gender,
-  'origin': instance.origin,
-  'location': instance.location,
-  'image': instance.image,
-};
+        _$CharacterModelImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'status': instance.status,
+      'species': instance.species,
+      'type': instance.type,
+      'gender': instance.gender,
+      'origin': instance.origin,
+      'location': instance.location,
+      'image': instance.image,
+    };
