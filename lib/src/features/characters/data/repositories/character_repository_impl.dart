@@ -1,0 +1,54 @@
+import 'package:fpdart/fpdart.dart';
+import '../../../../core/error/failure.dart';
+import '../../domain/entities/character.dart';
+import '../../domain/repositories/character_repository.dart';
+import '../datasources/characters_api_service.dart';
+import '../datasources/characters_local_data_source.dart';
+
+class CharacterRepositoryImpl implements CharacterRepository {
+  final CharactersApiService remoteDataSource;
+  final CharactersLocalDataSource localDataSource;
+
+  CharacterRepositoryImpl({
+    required this.remoteDataSource,
+    required this.localDataSource,
+  });
+
+  @override
+  TaskEither<Failure, List<Character>> getCharacters(int page) {
+    return _fetchFromApiAndCache(page)
+        .alt(() => _fetchFromCache(page)) // fallback to cache if API fails
+        .flatMap((domainCharacters) => _mergeWithLocalEdits(domainCharacters));
+  }
+
+  TaskEither<Failure, List<Character>> _fetchFromApiAndCache(int page) {
+    return remoteDataSource.getCharacters(page: page).flatMap((response) {
+      final characters = response.results;
+      // Using flatMap to run cache update, ignoring error for cache though typically we might want to log it
+      return localDataSource.cacheCharacters(page, characters).map((_) {
+        return characters.map((model) => model.toDomain()).toList();
+      });
+    });
+  }
+
+  TaskEither<Failure, List<Character>> _fetchFromCache(int page) {
+    return localDataSource
+        .getCachedCharacters(page)
+        .map((models) => models.map((model) => model.toDomain()).toList());
+  }
+
+  TaskEither<Failure, List<Character>> _mergeWithLocalEdits(
+    List<Character> baseCharacters,
+  ) {
+    return TaskEither.sequenceList(
+      baseCharacters.map((character) {
+        return localDataSource.getLocalEdit(character.id).map((optionModel) {
+          return optionModel.match(
+            () => character,
+            (localEditModel) => localEditModel.toDomain(),
+          );
+        });
+      }).toList(),
+    );
+  }
+}
