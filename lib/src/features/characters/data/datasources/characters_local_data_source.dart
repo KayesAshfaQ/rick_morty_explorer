@@ -14,6 +14,9 @@ abstract class CharactersLocalDataSource {
     List<CharacterModel> charactersToCache,
   );
 
+  /// Retrieves a single character by its id, merging local edits if they exist.
+  TaskEither<Failure, CharacterModel> getCharacter(int id);
+
   /// Retrieves a local edit of a character by its id.
   TaskEither<Failure, Option<CharacterModel>> getLocalEdit(int id);
 
@@ -184,5 +187,37 @@ class CharactersLocalDataSourceImpl implements CharactersLocalDataSource {
       await localEditsBox.clear();
       return unit;
     }, (error, stackTrace) => CacheFailure('Failed to clear local edits: $error'));
+  }
+
+  @override
+  TaskEither<Failure, CharacterModel> getCharacter(int id) {
+    return TaskEither.tryCatch(() async {
+      // 1. Check local edits first
+      final localEdit = localEditsBox.get(id);
+      if (localEdit != null) {
+        return localEdit;
+      }
+
+      // 2. Search API cache boxes for the character
+      CharacterModel? found;
+      for (final key in apiCacheBox.keys) {
+        final data = apiCacheBox.get(key);
+        if (data is List) {
+          for (final item in data) {
+            if (item is CharacterModel && item.id == id) {
+              found = item;
+              break;
+            }
+          }
+        }
+        if (found != null) break;
+      }
+
+      if (found != null) {
+        return found;
+      }
+
+      throw Exception('Character with ID $id not found in local cache');
+    }, (error, stackTrace) => CacheFailure('Failed to get character: $error'));
   }
 }

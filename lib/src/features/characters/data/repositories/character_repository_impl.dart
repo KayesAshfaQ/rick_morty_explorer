@@ -96,4 +96,9 @@ class CharacterRepositoryImpl implements CharacterRepository {
   TaskEither<Failure, Unit> resetAllLocalEdits() {
     return localDataSource.deleteAllLocalEdits();
   }
+
+  @override
+  TaskEither<Failure, Character> getCharacter(int id) {
+    return localDataSource.getCharacter(id).map((model) => model.toDomain());
+  }
 }
