@@ -2,11 +2,14 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/character.dart';
+import '../bloc/character_list_bloc.dart';
+import '../bloc/character_list_event.dart';
 import '../bloc/favorites/favorites_bloc.dart';
 import '../bloc/favorites/favorites_event.dart';
 import '../bloc/favorites/favorites_state.dart';
+import '../widgets/edit_character_dialog.dart';
 
-class CharacterDetailPage extends StatelessWidget {
+class CharacterDetailPage extends StatefulWidget {
   final Character character;
   final Object heroTag;
 
@@ -17,6 +20,30 @@ class CharacterDetailPage extends StatelessWidget {
   });
 
   @override
+  State<CharacterDetailPage> createState() => _CharacterDetailPageState();
+}
+
+class _CharacterDetailPageState extends State<CharacterDetailPage> {
+  late Character _character;
+
+  @override
+  void initState() {
+    super.initState();
+    _character = widget.character;
+  }
+
+  Future<void> _openEditDialog() async {
+    final updated = await showEditCharacterDialog(context, _character);
+    if (updated != null && mounted) {
+      setState(() => _character = updated);
+      // Propagate the change to the character list immediately (no API refetch)
+      context.read<CharacterListBloc>().add(
+        CharacterListEvent.characterUpdated(updated),
+      );
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
@@ -24,7 +51,7 @@ class CharacterDetailPage extends StatelessWidget {
     return BlocBuilder<FavoritesBloc, FavoritesState>(
       builder: (context, favState) {
         final isFavorite = favState.maybeWhen(
-          loaded: (favorites) => favorites.any((c) => c.id == character.id),
+          loaded: (favorites) => favorites.any((c) => c.id == _character.id),
           orElse: () => false,
         );
 
@@ -37,6 +64,11 @@ class CharacterDetailPage extends StatelessWidget {
                 stretch: true,
                 actions: [
                   IconButton(
+                    tooltip: 'Edit character',
+                    icon: const Icon(Icons.edit_outlined),
+                    onPressed: _openEditDialog,
+                  ),
+                  IconButton(
                     tooltip: isFavorite
                         ? 'Remove from favorites'
                         : 'Add to favorites',
@@ -46,7 +78,7 @@ class CharacterDetailPage extends StatelessWidget {
                     ),
                     onPressed: () {
                       context.read<FavoritesBloc>().add(
-                        FavoritesEvent.toggleFavorite(character.id),
+                        FavoritesEvent.toggleFavorite(_character.id),
                       );
                     },
                   ),
@@ -58,9 +90,9 @@ class CharacterDetailPage extends StatelessWidget {
                     StretchMode.fadeTitle,
                   ],
                   background: Hero(
-                    tag: heroTag,
+                    tag: widget.heroTag,
                     child: CachedNetworkImage(
-                      imageUrl: character.image,
+                      imageUrl: _character.image,
                       fit: BoxFit.cover,
                       placeholder: (context, url) => Container(
                         color: colorScheme.surfaceContainerHighest,
@@ -83,7 +115,7 @@ class CharacterDetailPage extends StatelessWidget {
                     children: [
                       // Name
                       Text(
-                        character.name,
+                        _character.name,
                         style: theme.textTheme.headlineMedium?.copyWith(
                           fontWeight: FontWeight.bold,
                         ),
@@ -91,25 +123,25 @@ class CharacterDetailPage extends StatelessWidget {
                       const SizedBox(height: 8),
 
                       // Status badge
-                      _StatusBadge(status: character.status),
+                      _StatusBadge(status: _character.status),
                       const SizedBox(height: 24),
 
                       // Divider + detail rows
                       const Divider(),
                       const SizedBox(height: 8),
 
-                      _DetailRow(label: 'Species', value: character.species),
+                      _DetailRow(label: 'Species', value: _character.species),
                       _DetailRow(
                         label: 'Type',
-                        value: character.type.isEmpty
+                        value: _character.type.isEmpty
                             ? 'Unknown'
-                            : character.type,
+                            : _character.type,
                       ),
-                      _DetailRow(label: 'Gender', value: character.gender),
-                      _DetailRow(label: 'Origin', value: character.originName),
+                      _DetailRow(label: 'Gender', value: _character.gender),
+                      _DetailRow(label: 'Origin', value: _character.originName),
                       _DetailRow(
                         label: 'Location',
-                        value: character.locationName,
+                        value: _character.locationName,
                         isLast: true,
                       ),
                     ],
