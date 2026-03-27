@@ -20,4 +20,13 @@ abstract class CharacterRepository {
 
   /// Saves local edits made to a character.
   TaskEither<Failure, Unit> editCharacter(Character character);
+
+  /// Retrieves all characters that have local edits.
+  TaskEither<Failure, List<Character>> getLocalEdits();
+
+  /// Resets a local edit for a specific character.
+  TaskEither<Failure, Unit> resetLocalEdit(int id);
+
+  /// Resets all local edits.
+  TaskEither<Failure, Unit> resetAllLocalEdits();
 }
