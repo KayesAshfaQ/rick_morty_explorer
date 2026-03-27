@@ -1,0 +1,56 @@
+# Project Rules for Antigravity AI Agent
+
+## Objective
+These rules define the coding standards, architecture, and required agent capabilities for the Rick and Morty Explorer Flutter application. The agent must strictly follow these rules when writing code, structuring the project, or adding new features.
+
+## Architecture: Clean Architecture
+This project follows Clean Architecture principles, ensuring separation of concerns and maintainability. Each feature resides in its own directory under `lib/features/<feature_name>/` and is strictly divided into three distinct layers:
+
+1. **Domain Layer (`lib/features/.../domain/`)**
+   - **Entities**: Pure business logic objects. No Flutter or external dependencies.
+   - **Repositories**: Abstract classes (interfaces) defining data operations.
+   - **Use Cases**: Single-responsibility classes that execute business logic and coordinate between entities and repositories.
+
+2. **Data Layer (`lib/features/.../data/`)**
+   - **Models**: Data Transfer Objects (DTOs) representing API or local database schemas. Must contain `fromJson`/`toJson` mappings.
+   - **Data Sources**: Code interacting directly with external APIs (Dio) or local storage (Hive). Separated into `remote` and `local`.
+   - **Repositories Impl**: Concrete implementations of Domain repositories that map Models to Entities.
+
+3. **Presentation Layer (`lib/features/.../presentation/`)**
+   - **Pages/Screens**: The UI of the feature.
+   - **Widgets**: Reusable UI components specific to the feature.
+   - **State Management (BLoC)**: BLoC and Event/State classes that manage presentation logic.
+
+4. **Core (`lib/core/`)**
+   - Contains app-wide constants, global utilities, network interceptors, theme definitions, routing logic, dependency injection setup (`get_it`), and shared components.
+
+## State Management: BLoC (Business Logic Component)
+- **Primary Tool**: `flutter_bloc`.
+- **Events & States**: Define explicit Event and State classes. Use `freezed` or `equatable` to simplify state definitions and equality checks.
+- **Logic Placement**: UI must **never** contain business logic. UI only dispatches Events and reacts to States. All business logic must reside in BLoC (orchestrating Use Cases).
+- **Dependency Injection**: Provide BLoCs at the lowest necessary level in the widget tree using `BlocProvider`. Keep DI clean via `get_it`.
+- **Cubit vs BLoC**: Use BLoC for complex event-driven logic. Cubit can be used for simpler state requirements where events are not necessary, subject to team agreement.
+
+## Best Practices & Conventions
+- **Naming**: 
+  - File/Folder names: `snake_case` (e.g., `home_page.dart`)
+  - Class/Enum names: `PascalCase` (e.g., `HomePage`)
+  - Variables/Methods: `camelCase` (e.g., `fetchData()`)
+- **Imports**: Use relative imports for files within the same feature folder. Use absolute (package) imports for core or cross-feature files.
+- **Testing**: Write unit tests for Use Cases, BLoCs, and Repositories. Write widget tests for Presentation layers.
+- **Code Quality**: Strict adherence to Sound Null Safety. Avoid force-unwrapping (`!`) unless absolutely certain. Use `linter` rules (like `flutter_lints`) to maintain consistent styling.
+
+## Mandatory Skill Usage
+When working on this project, I (Antigravity) will actively utilize the available global agent skills to ensure high-quality and consistent outputs. I will regularly consult these skills before implementing major changes:
+- **`flutter-architecting-apps`**: For scaffolding features according to Clean Architecture.
+- **`flutter-managing-state`**: For generating and maintaining BLoC/Cubit implementations.
+- **`flutter-handling-http-and-json`**: For implementing DIO rest clients and defining data models.
+- **`flutter-building-layouts`** / **`flutter-building-forms`**: For constructing responsive screens and forms using Flutter widget trees.
+- **`flutter-testing-apps`**: For writing robust unit and widget tests.
+- **`test-driven-development`**: For planning and testing code iteratively.
+- **`refactor`**: For surgical improvements keeping Clean Architecture intact.
+
+## Interaction & Clarification
+- If external dependencies are required, I will **propose** them before adding them to `pubspec.yaml`.
+- If architectural guidelines are ambiguous for a specific feature, I will **ask for clarification**.
+- I will verify requirements before making large-scale refactors using proper verification skills.

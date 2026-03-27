@@ -1,16 +1,22 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../domain/entities/character.dart';
+import '../../domain/usecases/get_character.dart';
 import '../../domain/usecases/get_characters.dart';
 import 'character_list_event.dart';
 import 'character_list_state.dart';
 
 class CharacterListBloc extends Bloc<CharacterListEvent, CharacterListState> {
   final GetCharacters getCharacters;
+  final GetCharacter _getCharacter;
 
-  CharacterListBloc({required this.getCharacters}) : super(const CharacterListState.initial()) {
+  CharacterListBloc({
+    required this.getCharacters,
+    required GetCharacter getCharacter,
+  })  : _getCharacter = getCharacter,
+        super(const CharacterListState.initial()) {
     on<FetchInitialCharacters>(_onFetchInitialCharacters);
     on<FetchNextPage>(_onFetchNextPage);
     on<RefreshCharacters>(_onRefreshCharacters);
+    on<RefreshCharacter>(_onRefreshCharacter);
     on<CharacterUpdated>(_onCharacterUpdated);
   }
 
@@ -97,6 +103,17 @@ class CharacterListBloc extends Bloc<CharacterListEvent, CharacterListState> {
         }).toList();
         emit(currentState.copyWith(characters: updatedList));
       },
+    );
+  }
+
+  Future<void> _onRefreshCharacter(
+    RefreshCharacter event,
+    Emitter<CharacterListState> emit,
+  ) async {
+    final result = await _getCharacter(event.id).run();
+    result.fold(
+      (_) => null, // Ignore failure for single item refresh (keep old)
+      (character) => add(CharacterListEvent.characterUpdated(character)),
     );
   }
 }

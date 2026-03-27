@@ -8,5 +8,6 @@ class CharacterListEvent with _$CharacterListEvent {
   const factory CharacterListEvent.fetchInitialCharacters() = FetchInitialCharacters;
   const factory CharacterListEvent.fetchNextPage() = FetchNextPage;
   const factory CharacterListEvent.refreshCharacters() = RefreshCharacters;
+  const factory CharacterListEvent.refreshCharacter(int id) = RefreshCharacter;
   const factory CharacterListEvent.characterUpdated(Character character) = CharacterUpdated;
 }

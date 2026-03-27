@@ -6,6 +6,9 @@ abstract class CharacterRepository {
   /// Fetches paginated characters from the API.
   TaskEither<Failure, List<Character>> getCharacters(int page);
 
+  /// Retrieves a single character by its ID, merging local edits if they exist.
+  TaskEither<Failure, Character> getCharacter(int id);
+
   /// Retrieves the list of favorite characters.
   TaskEither<Failure, List<Character>> getFavorites();
 
