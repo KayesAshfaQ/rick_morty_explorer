@@ -21,6 +21,7 @@ mixin _$CharacterListEvent {
     required TResult Function() fetchInitialCharacters,
     required TResult Function() fetchNextPage,
     required TResult Function() refreshCharacters,
+    required TResult Function(Character character) characterUpdated,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -28,6 +29,7 @@ mixin _$CharacterListEvent {
     TResult? Function()? fetchInitialCharacters,
     TResult? Function()? fetchNextPage,
     TResult? Function()? refreshCharacters,
+    TResult? Function(Character character)? characterUpdated,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -35,6 +37,7 @@ mixin _$CharacterListEvent {
     TResult Function()? fetchInitialCharacters,
     TResult Function()? fetchNextPage,
     TResult Function()? refreshCharacters,
+    TResult Function(Character character)? characterUpdated,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -44,6 +47,7 @@ mixin _$CharacterListEvent {
         fetchInitialCharacters,
     required TResult Function(FetchNextPage value) fetchNextPage,
     required TResult Function(RefreshCharacters value) refreshCharacters,
+    required TResult Function(CharacterUpdated value) characterUpdated,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -51,6 +55,7 @@ mixin _$CharacterListEvent {
     TResult? Function(FetchInitialCharacters value)? fetchInitialCharacters,
     TResult? Function(FetchNextPage value)? fetchNextPage,
     TResult? Function(RefreshCharacters value)? refreshCharacters,
+    TResult? Function(CharacterUpdated value)? characterUpdated,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
@@ -58,6 +63,7 @@ mixin _$CharacterListEvent {
     TResult Function(FetchInitialCharacters value)? fetchInitialCharacters,
     TResult Function(FetchNextPage value)? fetchNextPage,
     TResult Function(RefreshCharacters value)? refreshCharacters,
+    TResult Function(CharacterUpdated value)? characterUpdated,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -125,6 +131,7 @@ class _$FetchInitialCharactersImpl implements FetchInitialCharacters {
     required TResult Function() fetchInitialCharacters,
     required TResult Function() fetchNextPage,
     required TResult Function() refreshCharacters,
+    required TResult Function(Character character) characterUpdated,
   }) {
     return fetchInitialCharacters();
   }
@@ -135,6 +142,7 @@ class _$FetchInitialCharactersImpl implements FetchInitialCharacters {
     TResult? Function()? fetchInitialCharacters,
     TResult? Function()? fetchNextPage,
     TResult? Function()? refreshCharacters,
+    TResult? Function(Character character)? characterUpdated,
   }) {
     return fetchInitialCharacters?.call();
   }
@@ -145,6 +153,7 @@ class _$FetchInitialCharactersImpl implements FetchInitialCharacters {
     TResult Function()? fetchInitialCharacters,
     TResult Function()? fetchNextPage,
     TResult Function()? refreshCharacters,
+    TResult Function(Character character)? characterUpdated,
     required TResult orElse(),
   }) {
     if (fetchInitialCharacters != null) {
@@ -160,6 +169,7 @@ class _$FetchInitialCharactersImpl implements FetchInitialCharacters {
         fetchInitialCharacters,
     required TResult Function(FetchNextPage value) fetchNextPage,
     required TResult Function(RefreshCharacters value) refreshCharacters,
+    required TResult Function(CharacterUpdated value) characterUpdated,
   }) {
     return fetchInitialCharacters(this);
   }
@@ -170,6 +180,7 @@ class _$FetchInitialCharactersImpl implements FetchInitialCharacters {
     TResult? Function(FetchInitialCharacters value)? fetchInitialCharacters,
     TResult? Function(FetchNextPage value)? fetchNextPage,
     TResult? Function(RefreshCharacters value)? refreshCharacters,
+    TResult? Function(CharacterUpdated value)? characterUpdated,
   }) {
     return fetchInitialCharacters?.call(this);
   }
@@ -180,6 +191,7 @@ class _$FetchInitialCharactersImpl implements FetchInitialCharacters {
     TResult Function(FetchInitialCharacters value)? fetchInitialCharacters,
     TResult Function(FetchNextPage value)? fetchNextPage,
     TResult Function(RefreshCharacters value)? refreshCharacters,
+    TResult Function(CharacterUpdated value)? characterUpdated,
     required TResult orElse(),
   }) {
     if (fetchInitialCharacters != null) {
@@ -234,6 +246,7 @@ class _$FetchNextPageImpl implements FetchNextPage {
     required TResult Function() fetchInitialCharacters,
     required TResult Function() fetchNextPage,
     required TResult Function() refreshCharacters,
+    required TResult Function(Character character) characterUpdated,
   }) {
     return fetchNextPage();
   }
@@ -244,6 +257,7 @@ class _$FetchNextPageImpl implements FetchNextPage {
     TResult? Function()? fetchInitialCharacters,
     TResult? Function()? fetchNextPage,
     TResult? Function()? refreshCharacters,
+    TResult? Function(Character character)? characterUpdated,
   }) {
     return fetchNextPage?.call();
   }
@@ -254,6 +268,7 @@ class _$FetchNextPageImpl implements FetchNextPage {
     TResult Function()? fetchInitialCharacters,
     TResult Function()? fetchNextPage,
     TResult Function()? refreshCharacters,
+    TResult Function(Character character)? characterUpdated,
     required TResult orElse(),
   }) {
     if (fetchNextPage != null) {
@@ -269,6 +284,7 @@ class _$FetchNextPageImpl implements FetchNextPage {
         fetchInitialCharacters,
     required TResult Function(FetchNextPage value) fetchNextPage,
     required TResult Function(RefreshCharacters value) refreshCharacters,
+    required TResult Function(CharacterUpdated value) characterUpdated,
   }) {
     return fetchNextPage(this);
   }
@@ -279,6 +295,7 @@ class _$FetchNextPageImpl implements FetchNextPage {
     TResult? Function(FetchInitialCharacters value)? fetchInitialCharacters,
     TResult? Function(FetchNextPage value)? fetchNextPage,
     TResult? Function(RefreshCharacters value)? refreshCharacters,
+    TResult? Function(CharacterUpdated value)? characterUpdated,
   }) {
     return fetchNextPage?.call(this);
   }
@@ -289,6 +306,7 @@ class _$FetchNextPageImpl implements FetchNextPage {
     TResult Function(FetchInitialCharacters value)? fetchInitialCharacters,
     TResult Function(FetchNextPage value)? fetchNextPage,
     TResult Function(RefreshCharacters value)? refreshCharacters,
+    TResult Function(CharacterUpdated value)? characterUpdated,
     required TResult orElse(),
   }) {
     if (fetchNextPage != null) {
@@ -343,6 +361,7 @@ class _$RefreshCharactersImpl implements RefreshCharacters {
     required TResult Function() fetchInitialCharacters,
     required TResult Function() fetchNextPage,
     required TResult Function() refreshCharacters,
+    required TResult Function(Character character) characterUpdated,
   }) {
     return refreshCharacters();
   }
@@ -353,6 +372,7 @@ class _$RefreshCharactersImpl implements RefreshCharacters {
     TResult? Function()? fetchInitialCharacters,
     TResult? Function()? fetchNextPage,
     TResult? Function()? refreshCharacters,
+    TResult? Function(Character character)? characterUpdated,
   }) {
     return refreshCharacters?.call();
   }
@@ -363,6 +383,7 @@ class _$RefreshCharactersImpl implements RefreshCharacters {
     TResult Function()? fetchInitialCharacters,
     TResult Function()? fetchNextPage,
     TResult Function()? refreshCharacters,
+    TResult Function(Character character)? characterUpdated,
     required TResult orElse(),
   }) {
     if (refreshCharacters != null) {
@@ -378,6 +399,7 @@ class _$RefreshCharactersImpl implements RefreshCharacters {
         fetchInitialCharacters,
     required TResult Function(FetchNextPage value) fetchNextPage,
     required TResult Function(RefreshCharacters value) refreshCharacters,
+    required TResult Function(CharacterUpdated value) characterUpdated,
   }) {
     return refreshCharacters(this);
   }
@@ -388,6 +410,7 @@ class _$RefreshCharactersImpl implements RefreshCharacters {
     TResult? Function(FetchInitialCharacters value)? fetchInitialCharacters,
     TResult? Function(FetchNextPage value)? fetchNextPage,
     TResult? Function(RefreshCharacters value)? refreshCharacters,
+    TResult? Function(CharacterUpdated value)? characterUpdated,
   }) {
     return refreshCharacters?.call(this);
   }
@@ -398,6 +421,7 @@ class _$RefreshCharactersImpl implements RefreshCharacters {
     TResult Function(FetchInitialCharacters value)? fetchInitialCharacters,
     TResult Function(FetchNextPage value)? fetchNextPage,
     TResult Function(RefreshCharacters value)? refreshCharacters,
+    TResult Function(CharacterUpdated value)? characterUpdated,
     required TResult orElse(),
   }) {
     if (refreshCharacters != null) {
@@ -409,4 +433,153 @@ class _$RefreshCharactersImpl implements RefreshCharacters {
 
 abstract class RefreshCharacters implements CharacterListEvent {
   const factory RefreshCharacters() = _$RefreshCharactersImpl;
+}
+
+/// @nodoc
+abstract class _$$CharacterUpdatedImplCopyWith<$Res> {
+  factory _$$CharacterUpdatedImplCopyWith(_$CharacterUpdatedImpl value,
+          $Res Function(_$CharacterUpdatedImpl) then) =
+      __$$CharacterUpdatedImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({Character character});
+}
+
+/// @nodoc
+class __$$CharacterUpdatedImplCopyWithImpl<$Res>
+    extends _$CharacterListEventCopyWithImpl<$Res, _$CharacterUpdatedImpl>
+    implements _$$CharacterUpdatedImplCopyWith<$Res> {
+  __$$CharacterUpdatedImplCopyWithImpl(_$CharacterUpdatedImpl _value,
+      $Res Function(_$CharacterUpdatedImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? character = null,
+  }) {
+    return _then(_$CharacterUpdatedImpl(
+      null == character
+          ? _value.character
+          : character // ignore: cast_nullable_to_non_nullable
+              as Character,
+    ));
+  }
+}
+
+/// @nodoc
+
+class _$CharacterUpdatedImpl implements CharacterUpdated {
+  const _$CharacterUpdatedImpl(this.character);
+
+  @override
+  final Character character;
+
+  @override
+  String toString() {
+    return 'CharacterListEvent.characterUpdated(character: $character)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$CharacterUpdatedImpl &&
+            (identical(other.character, character) ||
+                other.character == character));
+  }
+
+  @override
+  int get hashCode => Object.hash(runtimeType, character);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$CharacterUpdatedImplCopyWith<_$CharacterUpdatedImpl> get copyWith =>
+      __$$CharacterUpdatedImplCopyWithImpl<_$CharacterUpdatedImpl>(
+          this, _$identity);
+
+  @override
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function() fetchInitialCharacters,
+    required TResult Function() fetchNextPage,
+    required TResult Function() refreshCharacters,
+    required TResult Function(Character character) characterUpdated,
+  }) {
+    return characterUpdated(character);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function()? fetchInitialCharacters,
+    TResult? Function()? fetchNextPage,
+    TResult? Function()? refreshCharacters,
+    TResult? Function(Character character)? characterUpdated,
+  }) {
+    return characterUpdated?.call(character);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function()? fetchInitialCharacters,
+    TResult Function()? fetchNextPage,
+    TResult Function()? refreshCharacters,
+    TResult Function(Character character)? characterUpdated,
+    required TResult orElse(),
+  }) {
+    if (characterUpdated != null) {
+      return characterUpdated(character);
+    }
+    return orElse();
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(FetchInitialCharacters value)
+        fetchInitialCharacters,
+    required TResult Function(FetchNextPage value) fetchNextPage,
+    required TResult Function(RefreshCharacters value) refreshCharacters,
+    required TResult Function(CharacterUpdated value) characterUpdated,
+  }) {
+    return characterUpdated(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(FetchInitialCharacters value)? fetchInitialCharacters,
+    TResult? Function(FetchNextPage value)? fetchNextPage,
+    TResult? Function(RefreshCharacters value)? refreshCharacters,
+    TResult? Function(CharacterUpdated value)? characterUpdated,
+  }) {
+    return characterUpdated?.call(this);
+  }
+
+  @override
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(FetchInitialCharacters value)? fetchInitialCharacters,
+    TResult Function(FetchNextPage value)? fetchNextPage,
+    TResult Function(RefreshCharacters value)? refreshCharacters,
+    TResult Function(CharacterUpdated value)? characterUpdated,
+    required TResult orElse(),
+  }) {
+    if (characterUpdated != null) {
+      return characterUpdated(this);
+    }
+    return orElse();
+  }
+}
+
+abstract class CharacterUpdated implements CharacterListEvent {
+  const factory CharacterUpdated(final Character character) =
+      _$CharacterUpdatedImpl;
+
+  Character get character;
+  @JsonKey(ignore: true)
+  _$$CharacterUpdatedImplCopyWith<_$CharacterUpdatedImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
