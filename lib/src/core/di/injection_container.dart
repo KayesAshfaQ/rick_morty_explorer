@@ -11,6 +11,7 @@ import '../../features/characters/domain/repositories/character_repository.dart'
 import '../../features/characters/domain/usecases/add_favorite.dart';
 import '../../features/characters/domain/usecases/check_if_favorite.dart';
 import '../../features/characters/domain/usecases/get_characters.dart';
+import '../../features/characters/domain/usecases/get_character.dart';
 import '../../features/characters/domain/usecases/get_favorites.dart';
 import '../../features/characters/domain/usecases/edit_character.dart';
 import '../../features/characters/domain/usecases/get_local_edits.dart';
@@ -37,7 +38,7 @@ Future<void> init() async {
 
   // Bloc
   sl.registerFactory(
-    () => CharacterListBloc(getCharacters: sl()),
+    () => CharacterListBloc(getCharacters: sl(), getCharacter: sl()),
   );
   sl.registerFactory(
     () => FavoritesBloc(
@@ -60,6 +61,7 @@ Future<void> init() async {
 
   // Use cases
   sl.registerLazySingleton(() => GetCharacters(sl()));
+  sl.registerLazySingleton(() => GetCharacter(sl()));
   sl.registerLazySingleton(() => GetFavorites(sl()));
   sl.registerLazySingleton(() => AddFavorite(sl()));
   sl.registerLazySingleton(() => RemoveFavorite(sl()));

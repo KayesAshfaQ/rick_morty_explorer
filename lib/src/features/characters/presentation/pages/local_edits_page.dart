@@ -3,6 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../bloc/local_edits/local_edits_bloc.dart';
 import '../bloc/local_edits/local_edits_event.dart';
 import '../bloc/local_edits/local_edits_state.dart';
+import '../bloc/character_list_bloc.dart';
+import '../bloc/character_list_event.dart';
+import '../bloc/favorites/favorites_bloc.dart';
+import '../bloc/favorites/favorites_event.dart';
 import 'character_detail_page.dart';
 
 class LocalEditsPage extends StatelessWidget {
@@ -113,6 +117,11 @@ class LocalEditsPage extends StatelessWidget {
                         context.read<LocalEditsBloc>().add(
                               LocalEditsEvent.resetOne(character.id),
                             );
+                        // Notify other Blocs about the reset
+                        context.read<CharacterListBloc>().add(
+                              CharacterListEvent.refreshCharacter(character.id),
+                            );
+                        context.read<FavoritesBloc>().add(const FavoritesEvent.loadFavorites());
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text('${character.name} reset to original'),
@@ -158,6 +167,9 @@ class LocalEditsPage extends StatelessWidget {
           FilledButton.tonal(
             onPressed: () {
               context.read<LocalEditsBloc>().add(const LocalEditsEvent.resetAll());
+              // Notify other Blocs about the mass reset
+              context.read<CharacterListBloc>().add(const CharacterListEvent.refreshCharacters());
+              context.read<FavoritesBloc>().add(const FavoritesEvent.loadFavorites());
               Navigator.pop(dialogContext);
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(content: Text('All characters reset to original')),

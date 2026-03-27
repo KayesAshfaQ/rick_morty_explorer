@@ -7,6 +7,8 @@ import '../bloc/character_list_event.dart';
 import '../bloc/favorites/favorites_bloc.dart';
 import '../bloc/favorites/favorites_event.dart';
 import '../bloc/favorites/favorites_state.dart';
+import '../bloc/local_edits/local_edits_bloc.dart';
+import '../bloc/local_edits/local_edits_event.dart';
 import '../widgets/edit_character_dialog.dart';
 
 class CharacterDetailPage extends StatefulWidget {
@@ -40,6 +42,9 @@ class _CharacterDetailPageState extends State<CharacterDetailPage> {
       context.read<CharacterListBloc>().add(
         CharacterListEvent.characterUpdated(updated),
       );
+      // Also update favorites and local edits tab if they are active
+      context.read<FavoritesBloc>().add(const FavoritesEvent.loadFavorites());
+      context.read<LocalEditsBloc>().add(const LocalEditsEvent.load());
     }
   }
 
