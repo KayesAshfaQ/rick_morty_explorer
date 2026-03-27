@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/character.dart';
+import '../../../../core/di/injection_container.dart' as di;
 import '../bloc/edit_character/edit_character_bloc.dart';
 import '../bloc/edit_character/edit_character_event.dart';
 import '../bloc/edit_character/edit_character_state.dart';
@@ -19,7 +20,7 @@ Future<Character?> showEditCharacterDialog(
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
     ),
     builder: (_) => BlocProvider<EditCharacterBloc>(
-      create: (ctx) => context.read<EditCharacterBloc>(),
+      create: (ctx) => di.sl<EditCharacterBloc>(),
       child: _EditCharacterSheet(character: character),
     ),
   );
@@ -151,12 +152,32 @@ class _EditCharacterSheetState extends State<_EditCharacterSheet> {
                 const SizedBox(height: 20),
 
                 _Field(label: 'Name', controller: _nameCtrl, required: true),
-                _Field(label: 'Status', controller: _statusCtrl, required: true),
-                _Field(label: 'Species', controller: _speciesCtrl, required: true),
+                _Field(
+                  label: 'Status',
+                  controller: _statusCtrl,
+                  required: true,
+                ),
+                _Field(
+                  label: 'Species',
+                  controller: _speciesCtrl,
+                  required: true,
+                ),
                 _Field(label: 'Type', controller: _typeCtrl),
-                _Field(label: 'Gender', controller: _genderCtrl, required: true),
-                _Field(label: 'Origin', controller: _originCtrl, required: true),
-                _Field(label: 'Location', controller: _locationCtrl, required: true),
+                _Field(
+                  label: 'Gender',
+                  controller: _genderCtrl,
+                  required: true,
+                ),
+                _Field(
+                  label: 'Origin',
+                  controller: _originCtrl,
+                  required: true,
+                ),
+                _Field(
+                  label: 'Location',
+                  controller: _locationCtrl,
+                  required: true,
+                ),
 
                 const SizedBox(height: 24),
 
@@ -172,7 +193,9 @@ class _EditCharacterSheetState extends State<_EditCharacterSheet> {
                 ),
                 const SizedBox(height: 8),
                 TextButton(
-                  onPressed: isSaving ? null : () => Navigator.of(context).pop(),
+                  onPressed: isSaving
+                      ? null
+                      : () => Navigator.of(context).pop(),
                   child: const Text('Cancel'),
                 ),
               ],
@@ -207,7 +230,8 @@ class _Field extends StatelessWidget {
           isDense: true,
         ),
         validator: required
-            ? (v) => (v == null || v.trim().isEmpty) ? '$label is required' : null
+            ? (v) =>
+                  (v == null || v.trim().isEmpty) ? '$label is required' : null
             : null,
       ),
     );
