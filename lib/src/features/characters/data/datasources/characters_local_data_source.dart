@@ -31,6 +31,15 @@ abstract class CharactersLocalDataSource {
 
   /// Saves a locally edited character.
   TaskEither<Failure, Unit> saveLocalEdit(CharacterModel character);
+
+  /// Retrieves all locally edited characters.
+  TaskEither<Failure, List<CharacterModel>> getAllLocalEdits();
+
+  /// Deletes a local edit.
+  TaskEither<Failure, Unit> deleteLocalEdit(int id);
+
+  /// Deletes all local edits.
+  TaskEither<Failure, Unit> deleteAllLocalEdits();
 }
 
 class CharactersLocalDataSourceImpl implements CharactersLocalDataSource {
@@ -151,5 +160,29 @@ class CharactersLocalDataSourceImpl implements CharactersLocalDataSource {
       await localEditsBox.put(character.id, character);
       return unit;
     }, (error, stackTrace) => CacheFailure('Failed to save local edit: $error'));
+  }
+
+  @override
+  TaskEither<Failure, List<CharacterModel>> getAllLocalEdits() {
+    return TaskEither.tryCatch(
+      () async => localEditsBox.values.toList(),
+      (error, stackTrace) => CacheFailure('Failed to get local edits: $error'),
+    );
+  }
+
+  @override
+  TaskEither<Failure, Unit> deleteLocalEdit(int id) {
+    return TaskEither.tryCatch(() async {
+      await localEditsBox.delete(id);
+      return unit;
+    }, (error, stackTrace) => CacheFailure('Failed to delete local edit: $error'));
+  }
+
+  @override
+  TaskEither<Failure, Unit> deleteAllLocalEdits() {
+    return TaskEither.tryCatch(() async {
+      await localEditsBox.clear();
+      return unit;
+    }, (error, stackTrace) => CacheFailure('Failed to clear local edits: $error'));
   }
 }
