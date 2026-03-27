@@ -3,11 +3,13 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'src/core/di/injection_container.dart' as di;
 import 'src/features/characters/presentation/bloc/character_list_bloc.dart';
-import 'src/features/characters/presentation/bloc/edit_character/edit_character_bloc.dart';
 import 'src/features/characters/presentation/bloc/favorites/favorites_bloc.dart';
 import 'src/features/characters/presentation/bloc/favorites/favorites_event.dart';
 import 'src/features/characters/presentation/pages/character_list_page.dart';
 import 'src/features/characters/presentation/pages/favorites_page.dart';
+import 'src/features/characters/presentation/pages/local_edits_page.dart';
+import 'src/features/characters/presentation/bloc/local_edits/local_edits_bloc.dart';
+import 'src/features/characters/presentation/bloc/local_edits/local_edits_event.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,7 +30,10 @@ class MyApp extends StatelessWidget {
           create: (_) => di.sl<FavoritesBloc>()
             ..add(const FavoritesEvent.loadFavorites()),
         ),
-        BlocProvider(create: (_) => di.sl<EditCharacterBloc>()),
+        BlocProvider(
+          create: (_) => di.sl<LocalEditsBloc>()
+            ..add(const LocalEditsEvent.load()),
+        ),
       ],
       child: MaterialApp(
         title: 'Rick and Morty Explorer',
@@ -66,6 +71,7 @@ class _MainShellState extends State<_MainShell> {
   static const _pages = [
     CharacterListPage(),
     FavoritesPage(),
+    LocalEditsPage(),
   ];
 
   @override
@@ -90,6 +96,11 @@ class _MainShellState extends State<_MainShell> {
             icon: Icon(Icons.favorite_border),
             selectedIcon: Icon(Icons.favorite),
             label: 'Favorites',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.edit_note_outlined),
+            selectedIcon: Icon(Icons.edit_note),
+            label: 'My Edits',
           ),
         ],
       ),

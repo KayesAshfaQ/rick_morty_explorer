@@ -13,10 +13,14 @@ import '../../features/characters/domain/usecases/check_if_favorite.dart';
 import '../../features/characters/domain/usecases/get_characters.dart';
 import '../../features/characters/domain/usecases/get_favorites.dart';
 import '../../features/characters/domain/usecases/edit_character.dart';
+import '../../features/characters/domain/usecases/get_local_edits.dart';
+import '../../features/characters/domain/usecases/reset_all_local_edits.dart';
+import '../../features/characters/domain/usecases/reset_local_edit.dart';
 import '../../features/characters/domain/usecases/remove_favorite.dart';
 import '../../features/characters/presentation/bloc/character_list_bloc.dart';
 import '../../features/characters/presentation/bloc/edit_character/edit_character_bloc.dart';
 import '../../features/characters/presentation/bloc/favorites/favorites_bloc.dart';
+import '../../features/characters/presentation/bloc/local_edits/local_edits_bloc.dart';
 import '../network/api_client.dart';
 
 final sl = GetIt.instance;
@@ -46,6 +50,13 @@ Future<void> init() async {
   sl.registerFactory(
     () => EditCharacterBloc(editCharacter: sl()),
   );
+  sl.registerFactory(
+    () => LocalEditsBloc(
+      getLocalEdits: sl(),
+      resetLocalEdit: sl(),
+      resetAllLocalEdits: sl(),
+    ),
+  );
 
   // Use cases
   sl.registerLazySingleton(() => GetCharacters(sl()));
@@ -54,6 +65,9 @@ Future<void> init() async {
   sl.registerLazySingleton(() => RemoveFavorite(sl()));
   sl.registerLazySingleton(() => CheckIfFavorite(sl()));
   sl.registerLazySingleton(() => EditCharacter(sl()));
+  sl.registerLazySingleton(() => GetLocalEdits(sl()));
+  sl.registerLazySingleton(() => ResetLocalEdit(sl()));
+  sl.registerLazySingleton(() => ResetAllLocalEdits(sl()));
 
   // Repository
   sl.registerLazySingleton<CharacterRepository>(
