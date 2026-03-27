@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'src/core/di/injection_container.dart' as di;
 import 'src/features/characters/presentation/bloc/character_list_bloc.dart';
+import 'src/features/characters/presentation/bloc/edit_character/edit_character_bloc.dart';
 import 'src/features/characters/presentation/bloc/favorites/favorites_bloc.dart';
 import 'src/features/characters/presentation/bloc/favorites/favorites_event.dart';
 import 'src/features/characters/presentation/pages/character_list_page.dart';
@@ -27,6 +28,7 @@ class MyApp extends StatelessWidget {
           create: (_) => di.sl<FavoritesBloc>()
             ..add(const FavoritesEvent.loadFavorites()),
         ),
+        BlocProvider(create: (_) => di.sl<EditCharacterBloc>()),
       ],
       child: MaterialApp(
         title: 'Rick and Morty Explorer',
