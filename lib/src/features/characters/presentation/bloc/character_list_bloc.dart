@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../domain/entities/character.dart';
 import '../../domain/usecases/get_characters.dart';
 import 'character_list_event.dart';
 import 'character_list_state.dart';
@@ -10,6 +11,7 @@ class CharacterListBloc extends Bloc<CharacterListEvent, CharacterListState> {
     on<FetchInitialCharacters>(_onFetchInitialCharacters);
     on<FetchNextPage>(_onFetchNextPage);
     on<RefreshCharacters>(_onRefreshCharacters);
+    on<CharacterUpdated>(_onCharacterUpdated);
   }
 
   Future<void> _onFetchInitialCharacters(
@@ -83,4 +85,20 @@ class CharacterListBloc extends Bloc<CharacterListEvent, CharacterListState> {
       )),
     );
   }
+
+  void _onCharacterUpdated(
+    CharacterUpdated event,
+    Emitter<CharacterListState> emit,
+  ) {
+    state.mapOrNull(
+      loaded: (currentState) {
+        final updatedList = currentState.characters.map((c) {
+          return c.id == event.character.id ? event.character : c;
+        }).toList();
+        emit(currentState.copyWith(characters: updatedList));
+      },
+    );
+  }
 }
+
+
