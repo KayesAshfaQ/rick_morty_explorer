@@ -21,30 +21,29 @@ class CharacterCardShimmer extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Image Placeholder
-            Expanded(
-              flex: 3,
-              child: Container(
-                color: Colors.white,
-              ),
-            ),
+            Expanded(flex: 5, child: Container(color: Colors.white)),
             // Text Placeholder
             Expanded(
-              flex: 1,
+              flex: 2,
               child: Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10.0,
+                  vertical: 6.0,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Container(
                       width: double.infinity,
-                      height: 14,
+                      height: 12,
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(4),
                       ),
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: 6),
                     Row(
                       children: [
                         Container(
@@ -57,8 +56,8 @@ class CharacterCardShimmer extends StatelessWidget {
                         ),
                         const SizedBox(width: 6),
                         Container(
-                          width: 100,
-                          height: 10,
+                          width: 80,
+                          height: 8,
                           decoration: BoxDecoration(
                             color: Colors.white,
                             borderRadius: BorderRadius.circular(4),
@@ -89,9 +88,26 @@ class ImageShimmerPlaceholder extends StatelessWidget {
     return Shimmer.fromColors(
       baseColor: baseColor,
       highlightColor: highlightColor,
-      child: Container(
-        color: Colors.white,
+      child: Container(color: Colors.white),
+    );
+  }
+}
+
+class ShimmerGrid extends StatelessWidget {
+  const ShimmerGrid({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      padding: const EdgeInsets.all(12),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        childAspectRatio: 0.7,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
       ),
+      itemCount: 6,
+      itemBuilder: (context, index) => const CharacterCardShimmer(),
     );
   }
 }

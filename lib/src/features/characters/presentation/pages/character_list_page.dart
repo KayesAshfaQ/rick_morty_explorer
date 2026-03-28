@@ -78,8 +78,8 @@ class _CharacterListPageState extends State<CharacterListPage> {
       body: BlocBuilder<CharacterListBloc, CharacterListState>(
         builder: (context, state) {
           return state.when(
-            initial: () => const _ShimmerGrid(),
-            loading: () => const _ShimmerGrid(),
+            initial: () => const ShimmerGrid(),
+            loading: () => const ShimmerGrid(),
             error: (message) => Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -156,7 +156,7 @@ class _CharacterListPageState extends State<CharacterListPage> {
                             gridDelegate:
                                 const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 2,
-                                  childAspectRatio: 0.75,
+                                  childAspectRatio: 0.7,
                                   crossAxisSpacing: 12,
                                   mainAxisSpacing: 12,
                                 ),
@@ -207,25 +207,6 @@ class _CharacterListPageState extends State<CharacterListPage> {
           );
         },
       ),
-    );
-  }
-}
-
-class _ShimmerGrid extends StatelessWidget {
-  const _ShimmerGrid();
-
-  @override
-  Widget build(BuildContext context) {
-    return GridView.builder(
-      padding: const EdgeInsets.all(12.0),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 0.75,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-      ),
-      itemCount: 8,
-      itemBuilder: (context, index) => const CharacterCardShimmer(),
     );
   }
 }

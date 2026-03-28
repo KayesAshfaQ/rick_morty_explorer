@@ -49,9 +49,7 @@ class CharacterSearchDelegate extends SearchDelegate<Character?> {
 
   Widget _buildSearchResults(BuildContext context) {
     if (query.isEmpty) {
-      return const Center(
-        child: Text('Search for your favorite characters'),
-      );
+      return const Center(child: Text('Search for your favorite characters'));
     }
 
     return FutureBuilder<List<FuzzyResult<Character>>>(
@@ -69,7 +67,7 @@ class CharacterSearchDelegate extends SearchDelegate<Character?> {
       ),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const _ShimmerGrid();
+          return const ShimmerGrid();
         }
 
         if (!snapshot.hasData || snapshot.data!.isEmpty) {
@@ -101,7 +99,7 @@ class CharacterSearchDelegate extends SearchDelegate<Character?> {
               padding: const EdgeInsets.all(12),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
-                childAspectRatio: 0.75,
+                childAspectRatio: 0.7,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
               ),
@@ -117,8 +115,8 @@ class CharacterSearchDelegate extends SearchDelegate<Character?> {
                   isFavorite: isFav,
                   onFavoriteToggle: () {
                     context.read<FavoritesBloc>().add(
-                          FavoritesEvent.toggleFavorite(character.id),
-                        );
+                      FavoritesEvent.toggleFavorite(character.id),
+                    );
                   },
                   onTap: () {
                     Navigator.push(
@@ -137,25 +135,6 @@ class CharacterSearchDelegate extends SearchDelegate<Character?> {
           },
         );
       },
-    );
-  }
-}
-
-class _ShimmerGrid extends StatelessWidget {
-  const _ShimmerGrid();
-
-  @override
-  Widget build(BuildContext context) {
-    return GridView.builder(
-      padding: const EdgeInsets.all(12),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2,
-        childAspectRatio: 0.75,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-      ),
-      itemCount: 6,
-      itemBuilder: (context, index) => const CharacterCardShimmer(),
     );
   }
 }
