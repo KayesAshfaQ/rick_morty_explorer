@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'src/core/di/injection_container.dart' as di;
-import 'src/features/characters/presentation/bloc/character_list_bloc.dart';
+import 'src/features/characters/presentation/bloc/character_list/character_list_bloc.dart';
 import 'src/features/characters/presentation/bloc/favorites/favorites_bloc.dart';
 import 'src/features/characters/presentation/bloc/favorites/favorites_event.dart';
 import 'src/features/characters/presentation/pages/character_list_page.dart';
@@ -15,11 +15,11 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
   await di.init();
-  runApp(const MyApp());
+  runApp(const RickMortyApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class RickMortyApp extends StatelessWidget {
+  const RickMortyApp({super.key});
 
   @override
   Widget build(BuildContext context) {

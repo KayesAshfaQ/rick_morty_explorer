@@ -18,7 +18,7 @@ import '../../features/characters/domain/usecases/get_local_edits.dart';
 import '../../features/characters/domain/usecases/reset_all_local_edits.dart';
 import '../../features/characters/domain/usecases/reset_local_edit.dart';
 import '../../features/characters/domain/usecases/remove_favorite.dart';
-import '../../features/characters/presentation/bloc/character_list_bloc.dart';
+import '../../features/characters/presentation/bloc/character_list/character_list_bloc.dart';
 import '../../features/characters/presentation/bloc/edit_character/edit_character_bloc.dart';
 import '../../features/characters/presentation/bloc/favorites/favorites_bloc.dart';
 import '../../features/characters/presentation/bloc/local_edits/local_edits_bloc.dart';
@@ -48,9 +48,7 @@ Future<void> init() async {
       checkIfFavorite: sl(),
     ),
   );
-  sl.registerFactory(
-    () => EditCharacterBloc(editCharacter: sl()),
-  );
+  sl.registerFactory(() => EditCharacterBloc(editCharacter: sl()));
   sl.registerFactory(
     () => LocalEditsBloc(
       getLocalEdits: sl(),
@@ -73,10 +71,8 @@ Future<void> init() async {
 
   // Repository
   sl.registerLazySingleton<CharacterRepository>(
-    () => CharacterRepositoryImpl(
-      remoteDataSource: sl(),
-      localDataSource: sl(),
-    ),
+    () =>
+        CharacterRepositoryImpl(remoteDataSource: sl(), localDataSource: sl()),
   );
 
   // Data sources

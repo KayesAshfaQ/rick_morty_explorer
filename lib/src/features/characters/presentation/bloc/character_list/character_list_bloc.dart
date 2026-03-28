@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../../domain/usecases/get_character.dart';
-import '../../domain/usecases/get_characters.dart';
+import '../../../domain/usecases/get_character.dart';
+import '../../../domain/usecases/get_characters.dart';
 import 'character_list_event.dart';
 import 'character_list_state.dart';
 
@@ -11,8 +11,8 @@ class CharacterListBloc extends Bloc<CharacterListEvent, CharacterListState> {
   CharacterListBloc({
     required this.getCharacters,
     required GetCharacter getCharacter,
-  })  : _getCharacter = getCharacter,
-        super(const CharacterListState.initial()) {
+  }) : _getCharacter = getCharacter,
+       super(const CharacterListState.initial()) {
     on<FetchInitialCharacters>(_onFetchInitialCharacters);
     on<FetchNextPage>(_onFetchNextPage);
     on<RefreshCharacters>(_onRefreshCharacters);
@@ -28,12 +28,14 @@ class CharacterListBloc extends Bloc<CharacterListEvent, CharacterListState> {
     final result = await getCharacters(1).run();
     result.fold(
       (failure) => emit(CharacterListState.error(failure.message)),
-      (characters) => emit(CharacterListState.loaded(
-        characters: characters,
-        currentPage: 1,
-        hasReachedMax: characters.isEmpty,
-        isFetchingNextPage: false,
-      )),
+      (characters) => emit(
+        CharacterListState.loaded(
+          characters: characters,
+          currentPage: 1,
+          hasReachedMax: characters.isEmpty,
+          isFetchingNextPage: false,
+        ),
+      ),
     );
   }
 
@@ -43,7 +45,8 @@ class CharacterListBloc extends Bloc<CharacterListEvent, CharacterListState> {
   ) async {
     await state.mapOrNull(
       loaded: (currentState) async {
-        if (currentState.hasReachedMax || currentState.isFetchingNextPage) return;
+        if (currentState.hasReachedMax || currentState.isFetchingNextPage)
+          return;
 
         emit(currentState.copyWith(isFetchingNextPage: true));
 
@@ -57,16 +60,21 @@ class CharacterListBloc extends Bloc<CharacterListEvent, CharacterListState> {
           },
           (characters) {
             if (characters.isEmpty) {
-              emit(currentState.copyWith(
-                hasReachedMax: true,
-                isFetchingNextPage: false,
-              ));
+              emit(
+                currentState.copyWith(
+                  hasReachedMax: true,
+                  isFetchingNextPage: false,
+                ),
+              );
             } else {
-              emit(currentState.copyWith(
-                characters: List.of(currentState.characters)..addAll(characters),
-                currentPage: nextPage,
-                isFetchingNextPage: false,
-              ));
+              emit(
+                currentState.copyWith(
+                  characters: List.of(currentState.characters)
+                    ..addAll(characters),
+                  currentPage: nextPage,
+                  isFetchingNextPage: false,
+                ),
+              );
             }
           },
         );
@@ -83,12 +91,14 @@ class CharacterListBloc extends Bloc<CharacterListEvent, CharacterListState> {
     final result = await getCharacters(1).run();
     result.fold(
       (failure) => emit(CharacterListState.error(failure.message)),
-      (characters) => emit(CharacterListState.loaded(
-        characters: characters,
-        currentPage: 1,
-        hasReachedMax: characters.isEmpty,
-        isFetchingNextPage: false,
-      )),
+      (characters) => emit(
+        CharacterListState.loaded(
+          characters: characters,
+          currentPage: 1,
+          hasReachedMax: characters.isEmpty,
+          isFetchingNextPage: false,
+        ),
+      ),
     );
   }
 
@@ -117,5 +127,3 @@ class CharacterListBloc extends Bloc<CharacterListEvent, CharacterListState> {
     );
   }
 }
-
-

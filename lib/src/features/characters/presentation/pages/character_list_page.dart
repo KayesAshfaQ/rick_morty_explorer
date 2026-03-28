@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import '../bloc/character_list_bloc.dart';
-import '../bloc/character_list_event.dart';
-import '../bloc/character_list_state.dart';
+import '../bloc/character_list/character_list_bloc.dart';
+import '../bloc/character_list/character_list_event.dart';
+import '../bloc/character_list/character_list_state.dart';
 import '../bloc/favorites/favorites_bloc.dart';
 import '../bloc/favorites/favorites_event.dart';
 import '../bloc/favorites/favorites_state.dart';
