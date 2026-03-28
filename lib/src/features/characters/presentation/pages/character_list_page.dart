@@ -6,6 +6,7 @@ import '../bloc/character_list_state.dart';
 import '../bloc/favorites/favorites_bloc.dart';
 import '../bloc/favorites/favorites_event.dart';
 import '../bloc/favorites/favorites_state.dart';
+import '../delegates/character_search_delegate.dart';
 import '../widgets/character_card.dart';
 import 'character_detail_page.dart';
 
@@ -52,6 +53,26 @@ class _CharacterListPageState extends State<CharacterListPage> {
       appBar: AppBar(
         title: const Text('Rick and Morty Explorer'),
         centerTitle: true,
+        actions: [
+          BlocBuilder<CharacterListBloc, CharacterListState>(
+            builder: (context, state) {
+              return state.maybeWhen(
+                loaded: (characters, _, _, _) => IconButton(
+                  onPressed: () {
+                    showSearch(
+                      context: context,
+                      delegate: CharacterSearchDelegate(
+                        allCharacters: characters,
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.search),
+                ),
+                orElse: () => const SizedBox.shrink(),
+              );
+            },
+          ),
+        ],
       ),
       body: BlocBuilder<CharacterListBloc, CharacterListState>(
         builder: (context, state) {
