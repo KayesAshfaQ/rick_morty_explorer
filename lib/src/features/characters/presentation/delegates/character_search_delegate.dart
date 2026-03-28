@@ -53,11 +53,18 @@ class CharacterSearchDelegate extends SearchDelegate<Character?> {
       );
     }
 
-    return FutureBuilder<List<Character>>(
-      future: FuzzyBolt.search<Character>(
+    return FutureBuilder<List<FuzzyResult<Character>>>(
+      future: FuzzyBolt.searchWithTextProcessing<Character>(
         allCharacters,
         query,
-        selectors: [(c) => c.name],
+        selectors: [
+          (c) => c.name,
+          (c) => c.name.split(' ').length > 1 ? c.name.split(' ')[1] : '',
+          (c) => c.name.split(' ').length > 2 ? c.name.split(' ')[2] : '',
+          (c) => c.name.split(' ').length > 3 ? c.name.split(' ')[3] : '',
+        ],
+        enableStemming: true,
+        strictThreshold: 0.5, // Allow more partial/fuzzy matches
       ),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
@@ -80,7 +87,7 @@ class CharacterSearchDelegate extends SearchDelegate<Character?> {
           );
         }
 
-        final results = snapshot.data!;
+        final results = snapshot.data!.map((f) => f.item).toList();
 
         return BlocBuilder<FavoritesBloc, FavoritesState>(
           builder: (context, favState) {
