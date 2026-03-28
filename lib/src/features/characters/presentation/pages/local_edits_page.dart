@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import '../bloc/local_edits/local_edits_bloc.dart';
 import '../bloc/local_edits/local_edits_event.dart';
 import '../bloc/local_edits/local_edits_state.dart';
@@ -103,7 +104,7 @@ class LocalEditsPage extends StatelessWidget {
                   final character = edits[index];
                   return ListTile(
                     leading: CircleAvatar(
-                      backgroundImage: NetworkImage(character.image),
+                      backgroundImage: CachedNetworkImageProvider(character.image),
                     ),
                     title: Text(
                       character.name,
