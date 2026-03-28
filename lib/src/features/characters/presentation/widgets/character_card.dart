@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'character_card_shimmer.dart';
 import '../../domain/entities/character.dart';
 
 class CharacterCard extends StatelessWidget {
@@ -40,7 +41,7 @@ class CharacterCard extends StatelessWidget {
                       imageUrl: character.image,
                       fit: BoxFit.cover,
                       placeholder: (context, url) =>
-                          const Center(child: CircularProgressIndicator()),
+                          const ImageShimmerPlaceholder(),
                       errorWidget: (context, url, error) =>
                           const Icon(Icons.broken_image, size: 40),
                     ),

@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import '../widgets/character_card_shimmer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../domain/entities/character.dart';
 import '../bloc/character_list_bloc.dart';
@@ -99,10 +100,7 @@ class _CharacterDetailPageState extends State<CharacterDetailPage> {
                     child: CachedNetworkImage(
                       imageUrl: _character.image,
                       fit: BoxFit.cover,
-                      placeholder: (context, url) => Container(
-                        color: colorScheme.surfaceContainerHighest,
-                        child: const Center(child: CircularProgressIndicator()),
-                      ),
+                      placeholder: (context, url) => const ImageShimmerPlaceholder(),
                       errorWidget: (context, url, error) => Container(
                         color: colorScheme.surfaceContainerHighest,
                         child: const Icon(Icons.broken_image, size: 64),

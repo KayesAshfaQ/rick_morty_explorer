@@ -7,6 +7,7 @@ import '../bloc/favorites/favorites_event.dart';
 import '../bloc/favorites/favorites_state.dart';
 import '../pages/character_detail_page.dart';
 import '../widgets/character_card.dart';
+import '../widgets/character_card_shimmer.dart';
 
 class CharacterSearchDelegate extends SearchDelegate<Character?> {
   final List<Character> allCharacters;
@@ -68,7 +69,7 @@ class CharacterSearchDelegate extends SearchDelegate<Character?> {
       ),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
+          return const _ShimmerGrid();
         }
 
         if (!snapshot.hasData || snapshot.data!.isEmpty) {
@@ -136,6 +137,25 @@ class CharacterSearchDelegate extends SearchDelegate<Character?> {
           },
         );
       },
+    );
+  }
+}
+
+class _ShimmerGrid extends StatelessWidget {
+  const _ShimmerGrid();
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      padding: const EdgeInsets.all(12),
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        childAspectRatio: 0.75,
+        crossAxisSpacing: 12,
+        mainAxisSpacing: 12,
+      ),
+      itemCount: 6,
+      itemBuilder: (context, index) => const CharacterCardShimmer(),
     );
   }
 }

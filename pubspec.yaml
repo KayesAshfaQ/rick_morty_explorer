@@ -45,6 +45,7 @@ dependencies:
   equatable: ^2.0.8
   fpdart: ^1.2.0
   fuzzy_bolt: ^2.0.2
+  shimmer: ^3.0.0
 
 dev_dependencies:
   flutter_test:
