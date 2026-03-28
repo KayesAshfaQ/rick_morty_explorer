@@ -5,9 +5,9 @@ import 'package:rick_morty_explorer/src/core/error/failure.dart';
 import 'package:rick_morty_explorer/src/features/characters/domain/entities/character.dart';
 import 'package:rick_morty_explorer/src/features/characters/domain/usecases/get_characters.dart';
 import 'package:rick_morty_explorer/src/features/characters/domain/usecases/get_character.dart';
-import 'package:rick_morty_explorer/src/features/characters/presentation/bloc/character_list_bloc.dart';
-import 'package:rick_morty_explorer/src/features/characters/presentation/bloc/character_list_event.dart';
-import 'package:rick_morty_explorer/src/features/characters/presentation/bloc/character_list_state.dart';
+import 'package:rick_morty_explorer/src/features/characters/presentation/bloc/character_list/character_list_bloc.dart';
+import 'package:rick_morty_explorer/src/features/characters/presentation/bloc/character_list/character_list_event.dart';
+import 'package:rick_morty_explorer/src/features/characters/presentation/bloc/character_list/character_list_state.dart';
 
 class MockGetCharacters extends Mock implements GetCharacters {}
 
